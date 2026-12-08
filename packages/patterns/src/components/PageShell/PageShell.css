@@ -1,0 +1,15 @@
+.nd-page-shell {
+  min-height: 100vh;
+  background-color: var(--color-background-layout);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-sans);
+}
+
+.nd-page-shell__content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}

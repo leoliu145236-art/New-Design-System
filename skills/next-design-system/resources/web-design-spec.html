@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Next Design System — Web Design Tokens</title>
+  <style>
+    :root {
+      /* ================= Color: Primary ================= */
+      --color-primary-default: #1677FF;
+      --color-primary-hover: #4096FF;
+      --color-primary-active: #0958D9;
+      --color-primary-bg-default: #E6F4FF;
+      --color-primary-bg-hover: #BAE0FF;
+      --color-primary-border-default: #91CAFF;
+      --color-primary-border-hover: #69B1FF;
+
+      /* ================= Color: Functional - Success ================= */
+      --color-functional-success-default: #52C41A;
+      --color-functional-success-hover: #73D13D;
+      --color-functional-success-active: #389E0D;
+      --color-functional-success-bg-default: #F6FFED;
+      --color-functional-success-bg-hover: #D9F7BE;
+      --color-functional-success-border-default: #B7EB8F;
+      --color-functional-success-border-hover: #95DE64;
+
+      /* ================= Color: Functional - Warning ================= */
+      --color-functional-warning-default: #FAAD14;
+      --color-functional-warning-hover: #FFC53D;
+      --color-functional-warning-active: #D48806;
+      --color-functional-warning-bg-default: #FEFBE6;
+      --color-functional-warning-bg-hover: #FFF1B8;
+      --color-functional-warning-border-default: #FFE58F;
+      --color-functional-warning-border-hover: #FFD666;
+
+      /* ================= Color: Functional - Danger ================= */
+      --color-functional-danger-default: #F5222D;
+      --color-functional-danger-hover: #FF4D4F;
+      --color-functional-danger-active: #CF1322;
+      --color-functional-danger-bg-default: #FFF1F0;
+      --color-functional-danger-bg-hover: #FFCCC7;
+      --color-functional-danger-border-default: #FFA39E;
+      --color-functional-danger-border-hover: #FF7875;
+
+      /* ================= Color: Functional - Info ================= */
+      --color-functional-info-default: #1677FF;
+      --color-functional-info-hover: #4096FF;
+      --color-functional-info-active: #0958D9;
+      --color-functional-info-bg-default: #E6F4FF;
+      --color-functional-info-bg-hover: #BAE0FF;
+      --color-functional-info-border-default: #91CAFF;
+      --color-functional-info-border-hover: #69B1FF;
+
+      /* ================= Color: Text ================= */
+      --color-text-primary: rgba(0, 0, 0, 0.88);
+      --color-text-secondary: rgba(0, 0, 0, 0.65);
+      --color-text-tertiary: rgba(0, 0, 0, 0.45);
+      --color-text-quaternary: rgba(0, 0, 0, 0.25);
+      --color-text-link-default: #1677FF;
+      --color-text-link-hover: #4096FF;
+      --color-text-link-active: #0958D9;
+
+      /* ================= Color: Background ================= */
+      --color-background-container: #FFFFFF;
+      --color-background-elevated: #FFFFFF;
+      --color-background-layout: #F5F5F5;
+      --color-background-canvas: #F8F8F8;
+      --color-background-spotlight: rgba(0, 0, 0, 0.88);
+      --color-background-mask: rgba(0, 0, 0, 0.45);
+
+      /* ================= Color: Border ================= */
+      --color-border-default: #D9D9D9;
+      --color-border-secondary: #F0F0F0;
+      --color-border-split: rgba(0, 0, 0, 0.06);
+      --color-border-inverse: #FFFFFF;
+
+      /* ================= Color: Fill ================= */
+      --color-fill-default: rgba(0, 0, 0, 0.15);
+      --color-fill-secondary: rgba(0, 0, 0, 0.06);
+      --color-fill-tertiary: rgba(0, 0, 0, 0.04);
+      --color-fill-quaternary: rgba(0, 0, 0, 0.02);
+
+      /* ================= Typography ================= */
+      --font-family-sans: "SF Pro", -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      --font-family-sans-sc: "PingFang SC", "SF Pro", -apple-system, sans-serif;
+      --font-family-number: "DIN", "SF Pro", tabular-nums, sans-serif;
+
+      --font-weight-regular: 400;
+      --font-weight-medium: 500;
+      --font-weight-bold: 600;
+
+      --font-size-heading-h1: 38px;
+      --line-height-heading-h1: 46px;
+      --font-size-heading-h2: 30px;
+      --line-height-heading-h2: 38px;
+      --font-size-heading-h3: 24px;
+      --line-height-heading-h3: 32px;
+      --font-size-heading-h4: 20px;
+      --line-height-heading-h4: 28px;
+      --font-size-heading-h5: 16px;
+      --line-height-heading-h5: 24px;
+
+      --font-size-body-xl: 20px;
+      --line-height-body-xl: 28px;
+      --font-size-body-l: 16px;
+      --line-height-body-l: 24px;
+      --font-size-body-m: 14px;
+      --line-height-body-m: 22px;
+      --font-size-body-s: 12px;
+      --line-height-body-s: 20px;
+      --font-size-body-xs: 10px;
+      --line-height-body-xs: 18px;
+
+      /* ================= Dimensions: Radius ================= */
+      --radius-none: 0px;
+      --radius-xs: 2px;
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+      --radius-xl: 12px;
+      --radius-2xl: 16px;
+      --radius-full: 999px;
+
+      /* ================= Dimensions: Spacing ================= */
+      --spacing-none: 0px;
+      --spacing-2xs: 2px;
+      --spacing-xs: 4px;
+      --spacing-sm: 8px;
+      --spacing-md: 16px;
+      --spacing-lg: 24px;
+      --spacing-xl: 32px;
+      --spacing-2xl: 48px;
+      --spacing-3xl: 64px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-family-sans);
+      font-size: var(--font-size-body-m);
+      line-height: var(--line-height-body-m);
+      font-weight: var(--font-weight-regular);
+      color: var(--color-text-primary);
+      background-color: var(--color-background-layout);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Layout Shell */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 248px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--color-background-container);
+      border-right: 1px solid var(--color-border-secondary);
+      padding: var(--spacing-lg) var(--spacing-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-lg);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-xs);
+      padding-bottom: var(--spacing-md);
+      border-bottom: 1px solid var(--color-border-split);
+    }
+
+    .brand-title {
+      font-size: var(--font-size-heading-h5);
+      line-height: var(--line-height-heading-h5);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text-primary);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--radius-full);
+      background: var(--color-primary-default);
+      flex-shrink: 0;
+    }
+
+    .brand-sub {
+      font-size: var(--font-size-body-s);
+      line-height: var(--line-height-body-s);
+      color: var(--color-text-tertiary);
+    }
+
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-2xs);
+    }
+
+    .nav-group-label {
+      font-size: var(--font-size-body-xs);
+      line-height: var(--line-height-body-xs);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--spacing-xs) var(--spacing-sm);
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px var(--spacing-sm);
+      border-radius: var(--radius-md);
+      color: var(--color-text-secondary);
+      text-decoration: none;
+      font-size: var(--font-size-body-m);
+      line-height: var(--line-height-body-m);
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .nav-link:hover {
+      background: var(--color-fill-secondary);
+      color: var(--color-text-primary);
+    }
+
+    .nav-count {
+      font-family: var(--font-family-number);
+      font-size: var(--font-size-body-s);
+      color: var(--color-text-tertiary);
+    }
+
+    /* Main Content */
+    .main {
+      padding: var(--spacing-xl) var(--spacing-2xl);
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-xl);
+    }
+
+    /* Hero / Header */
+    .hero {
+      background: var(--color-background-container);
+      border: 1px solid var(--color-border-secondary);
+      border-radius: var(--radius-xl);
+      padding: var(--spacing-lg) var(--spacing-xl);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spacing-md);
+    }
+
+    .hero h1 {
+      font-size: var(--font-size-heading-h2);
+      line-height: var(--line-height-heading-h2);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text-primary);
+    }
+
+    .hero p {
+      margin-top: var(--spacing-xs);
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-body-m);
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-sm);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-size: var(--font-size-body-s);
+      line-height: var(--line-height-body-s);
+      font-weight: var(--font-weight-medium);
+      background: var(--color-primary-bg-default);
+      color: var(--color-primary-default);
+      border: 1px solid var(--color-primary-border-default);
+    }
+
+    .badge-neutral {
+      background: var(--color-fill-tertiary);
+      color: var(--color-text-secondary);
+      border-color: var(--color-border-secondary);
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spacing-md);
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      width: 320px;
+      max-width: 100%;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border-default);
+      background: var(--color-background-container);
+      color: var(--color-text-primary);
+      font-size: var(--font-size-body-m);
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .search-input:focus {
+      border-color: var(--color-primary-default);
+    }
+
+    .hint-text {
+      font-size: var(--font-size-body-s);
+      color: var(--color-text-tertiary);
+    }
+
+    /* Section */
+    .section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-md);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--spacing-md);
+      border-bottom: 1px solid var(--color-border-split);
+      padding-bottom: var(--spacing-sm);
+    }
+
+    .section-title {
+      font-size: var(--font-size-heading-h3);
+      line-height: var(--line-height-heading-h3);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text-primary);
+    }
+
+    .section-desc {
+      font-size: var(--font-size-body-s);
+      color: var(--color-text-tertiary);
+    }
+
+    .subsection-title {
+      font-size: var(--font-size-heading-h5);
+      line-height: var(--line-height-heading-h5);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text-primary);
+      margin-top: var(--spacing-sm);
+    }
+
+    /* Color Grids */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: var(--spacing-md);
+    }
+
+    .swatch-card {
+      background: var(--color-background-container);
+      border: 1px solid var(--color-border-secondary);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .swatch-card:hover {
+      border-color: var(--color-primary-border-default);
+      transform: translateY(-1px);
+    }
+
+    .swatch-color {
+      height: 64px;
+      position: relative;
+      background-image:
+        linear-gradient(45deg, #eee 25%, transparent 25%),
+        linear-gradient(-45deg, #eee 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #eee 75%),
+        linear-gradient(-45deg, transparent 75%, #eee 75%);
+      background-size: 12px 12px;
+      background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+    }
+
+    .swatch-fill {
+      position: absolute;
+      inset: 0;
+    }
+
+    .swatch-body {
+      padding: var(--spacing-sm) 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .swatch-name {
+      font-size: var(--font-size-body-s);
+      line-height: var(--line-height-body-s);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text-primary);
+      word-break: break-word;
+    }
+
+    .swatch-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spacing-xs);
+      font-size: var(--font-size-body-xs);
+      line-height: var(--line-height-body-xs);
+      color: var(--color-text-tertiary);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    /* Live Component Preview Strip */
+    .preview-strip {
+      background: var(--color-background-container);
+      border: 1px solid var(--color-border-secondary);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-md);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-sm);
+      align-items: center;
+    }
+
+    .btn-demo {
+      padding: 6px 14px;
+      border-radius: var(--radius-md);
+      font-size: var(--font-size-body-m);
+      font-weight: var(--font-weight-medium);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--color-primary-default);
+      color: var(--color-border-inverse);
+    }
+    .btn-primary:hover { background: var(--color-primary-hover); }
+    .btn-primary:active { background: var(--color-primary-active); }
+
+    .btn-default {
+      background: var(--color-background-container);
+      color: var(--color-text-primary);
+      border-color: var(--color-border-default);
+    }
+    .btn-default:hover {
+      color: var(--color-primary-hover);
+      border-color: var(--color-primary-border-hover);
+    }
+
+    .alert-pill {
+      padding: 6px 12px;
+      border-radius: var(--radius-md);
+      font-size: var(--font-size-body-s);
+      font-weight: var(--font-weight-medium);
+      border: 1px solid;
+    }
+
+    /* Text Hierarchy Card */
+    .text-card {
+      background: var(--color-background-container);
+      border: 1px solid var(--color-border-secondary);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-sm);
+    }
+
+    .text-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spacing-md);
+      padding: var(--spacing-xs) var(--spacing-sm);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .text-row:hover {
+      background: var(--color-fill-quaternary);
+    }
+
+    /* Typography Table */
+    .card-box {
+      background: var(--color-background-container);
+      border: 1px solid var(--color-border-secondary);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .type-row {
+      display: grid;
+      grid-template-columns: 200px 1fr 140px;
+      align-items: center;
+      gap: var(--spacing-md);
+      padding: var(--spacing-md) var(--spacing-lg);
+      border-bottom: 1px solid var(--color-border-split);
+      cursor: pointer;
+    }
+
+    .type-row:last-child { border-bottom: none; }
+    .type-row:hover { background: var(--color-fill-quaternary); }
+
+    .token-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: var(--font-size-body-s);
+      color: var(--color-text-secondary);
+    }
+
+    .spec-num {
+      font-family: var(--font-family-number);
+      font-size: var(--font-size-body-s);
+      color: var(--color-text-tertiary);
+      text-align: right;
+    }
+
+    /* Dimensions */
+    .radius-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: var(--spacing-md);
+    }
+
+    .radius-card {
+      background: var(--color-background-container);
+      border: 1px solid var(--color-border-secondary);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--spacing-sm);
+      cursor: pointer;
+    }
+
+    .radius-card:hover { border-color: var(--color-primary-border-default); }
+
+    .radius-box {
+      width: 64px;
+      height: 64px;
+      background: var(--color-primary-bg-default);
+      border: 2px solid var(--color-primary-default);
+    }
+
+    .spacing-list {
+      padding: var(--spacing-md) var(--spacing-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-sm);
+    }
+
+    .spacing-row {
+      display: grid;
+      grid-template-columns: 220px 72px 1fr;
+      align-items: center;
+      gap: var(--spacing-md);
+      padding: var(--spacing-xs) 0;
+      cursor: pointer;
+    }
+
+    .spacing-bar {
+      height: 16px;
+      background: var(--color-primary-default);
+      border-radius: var(--radius-xs);
+      min-width: 2px;
+    }
+
+    /* Code Export */
+    .code-box {
+      background: var(--color-background-container);
+      border: 1px solid var(--color-border-secondary);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--spacing-sm) var(--spacing-md);
+      background: var(--color-fill-quaternary);
+      border-bottom: 1px solid var(--color-border-split);
+    }
+
+    pre {
+      padding: var(--spacing-md);
+      overflow-x: auto;
+      max-height: 380px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: var(--font-size-body-s);
+      line-height: 1.6;
+      color: var(--color-text-secondary);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: var(--spacing-lg);
+      right: var(--spacing-lg);
+      background: var(--color-background-spotlight);
+      color: var(--color-border-inverse);
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: var(--font-size-body-s);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 860px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .main { padding: var(--spacing-md); }
+      .type-row { grid-template-columns: 1fr; gap: var(--spacing-xs); }
+      .spec-num { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-title"><span class="brand-dot"></span>Next Design System</div>
+        <div class="brand-sub">Web Design · Light Mode (99 Tokens)</div>
+      </div>
+
+      <nav class="nav-group">
+        <div class="nav-group-label">色彩系统 · Color</div>
+        <a class="nav-link" href="#color-primary">品牌主色 Primary <span class="nav-count">7</span></a>
+        <a class="nav-link" href="#color-functional">功能色 Functional <span class="nav-count">28</span></a>
+        <a class="nav-link" href="#color-text">文本色 Text <span class="nav-count">7</span></a>
+        <a class="nav-link" href="#color-surface">背景 / 边框 / 填充 <span class="nav-count">14</span></a>
+      </nav>
+
+      <nav class="nav-group">
+        <div class="nav-group-label">字体排印 · Typography</div>
+        <a class="nav-link" href="#typo-meta">字体族与字重 <span class="nav-count">6</span></a>
+        <a class="nav-link" href="#typo-scale">标题与正文字阶 <span class="nav-count">20</span></a>
+      </nav>
+
+      <nav class="nav-group">
+        <div class="nav-group-label">尺寸与空间 · Dimensions</div>
+        <a class="nav-link" href="#dim-radius">圆角 Radius <span class="nav-count">8</span></a>
+        <a class="nav-link" href="#dim-spacing">间距 Spacing <span class="nav-count">9</span></a>
+      </nav>
+
+      <nav class="nav-group">
+        <div class="nav-group-label">开发交付</div>
+        <a class="nav-link" href="#css-export">CSS Variables <span class="nav-count">:root</span></a>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="hero">
+        <div>
+          <h1>Web Design 设计规范</h1>
+          <p>基于 Figma <code>Web Design</code> 变量集合自动生成 · 已校准 <code>Body/XL (20/28)</code> 与全量变量作用域</p>
+        </div>
+        <div class="hero-badges">
+          <span class="badge">Light Mode</span>
+          <span class="badge badge-neutral">99 Tokens</span>
+          <span class="badge badge-neutral">4px 栅格</span>
+        </div>
+      </header>
+
+      <div class="toolbar">
+        <input id="searchInput" class="search-input" type="text" placeholder="搜索 Token 名称或色值（如 Primary、Success、1677FF）..." />
+        <span class="hint-text">点击任意卡片或条目即可复制对应 CSS 变量</span>
+      </div>
+
+      <!-- Color: Primary -->
+      <section id="color-primary" class="section">
+        <div class="section-header">
+          <h2 class="section-title">品牌主色（Primary）</h2>
+          <span class="section-desc">7 个变量 · 映射至 Color/Blue/50–600</span>
+        </div>
+        <div class="swatch-grid" id="grid-primary"></div>
+        <div class="preview-strip">
+          <button class="btn-demo btn-primary" type="button">主要按钮 Primary</button>
+          <button class="btn-demo btn-default" type="button">次要按钮 Default</button>
+          <span class="alert-pill" style="background: var(--color-primary-bg-default); color: var(--color-primary-default); border-color: var(--color-primary-border-default);">
+            主色浅底标签 Bg + Border
+          </span>
+        </div>
+      </section>
+
+      <!-- Color: Functional -->
+      <section id="color-functional" class="section">
+        <div class="section-header">
+          <h2 class="section-title">功能色（Functional）</h2>
+          <span class="section-desc">28 个变量 · Success / Warning / Danger / Info 各 7 阶</span>
+        </div>
+        <div class="preview-strip">
+          <span class="alert-pill" style="background: var(--color-functional-success-bg-default); color: var(--color-functional-success-active); border-color: var(--color-functional-success-border-default);">Success 操作成功</span>
+          <span class="alert-pill" style="background: var(--color-functional-warning-bg-default); color: var(--color-functional-warning-active); border-color: var(--color-functional-warning-border-default);">Warning 注意提示</span>
+          <span class="alert-pill" style="background: var(--color-functional-danger-bg-default); color: var(--color-functional-danger-active); border-color: var(--color-functional-danger-border-default);">Danger 危险告警</span>
+          <span class="alert-pill" style="background: var(--color-functional-info-bg-default); color: var(--color-functional-info-active); border-color: var(--color-functional-info-border-default);">Info 信息说明</span>
+        </div>
+        <div class="subsection-title">Success（成功）</div>
+        <div class="swatch-grid" id="grid-success"></div>
+        <div class="subsection-title">Warning（警告）</div>
+        <div class="swatch-grid" id="grid-warning"></div>
+        <div class="subsection-title">Danger（危险）</div>
+        <div class="swatch-grid" id="grid-danger"></div>
+        <div class="subsection-title">Info（信息）</div>
+        <div class="swatch-grid" id="grid-info"></div>
+      </section>
+
+      <!-- Color: Text -->
+      <section id="color-text" class="section">
+        <div class="section-header">
+          <h2 class="section-title">文本色（Text）</h2>
+          <span class="section-desc">7 个变量 · 基于 #000000 透明阶梯与链接色</span>
+        </div>
+        <div class="text-card" id="list-text"></div>
+      </section>
+
+      <!-- Color: Surface (Background / Border / Fill) -->
+      <section id="color-surface" class="section">
+        <div class="section-header">
+          <h2 class="section-title">背景、边框与填充（Background / Border / Fill）</h2>
+          <span class="section-desc">14 个变量 · 界面层级与交互叠加</span>
+        </div>
+        <div class="subsection-title">Background（背景色 · 6）</div>
+        <div class="swatch-grid" id="grid-bg"></div>
+        <div class="subsection-title">Border（边框与分割线 · 4）</div>
+        <div class="swatch-grid" id="grid-border"></div>
+        <div class="subsection-title">Fill（透明填充 · 4）</div>
+        <div class="swatch-grid" id="grid-fill"></div>
+      </section>
+
+      <!-- Typography: Meta -->
+      <section id="typo-meta" class="section">
+        <div class="section-header">
+          <h2 class="section-title">字体族与字重（Font Family & Weight）</h2>
+          <span class="section-desc">6 个变量</span>
+        </div>
+        <div class="card-box" id="list-typo-meta"></div>
+      </section>
+
+      <!-- Typography: Scale -->
+      <section id="typo-scale" class="section">
+        <div class="section-header">
+          <h2 class="section-title">标题与正文字阶（Heading & Body）</h2>
+          <span class="section-desc">20 个变量（Font-Size 10 + Line-Height 10）</span>
+        </div>
+        <div class="card-box" id="list-typo-scale"></div>
+      </section>
+
+      <!-- Dimensions: Radius -->
+      <section id="dim-radius" class="section">
+        <div class="section-header">
+          <h2 class="section-title">圆角（Radius）</h2>
+          <span class="section-desc">8 个变量</span>
+        </div>
+        <div class="radius-grid" id="grid-radius"></div>
+      </section>
+
+      <!-- Dimensions: Spacing -->
+      <section id="dim-spacing" class="section">
+        <div class="section-header">
+          <h2 class="section-title">间距（Spacing）</h2>
+          <span class="section-desc">9 个变量 · 4px 核心栅格</span>
+        </div>
+        <div class="card-box">
+          <div class="spacing-list" id="list-spacing"></div>
+        </div>
+      </section>
+
+      <!-- CSS Export -->
+      <section id="css-export" class="section">
+        <div class="section-header">
+          <h2 class="section-title">CSS Variables 导出</h2>
+          <span class="section-desc">可直接复制到项目全局样式中</span>
+        </div>
+        <div class="code-box">
+          <div class="code-header">
+            <span class="token-tag">:root { ... }</span>
+            <button id="copyCssBtn" class="btn-demo btn-default" type="button">复制全部 CSS</button>
+          </div>
+          <pre id="cssPreview"></pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast">已复制</div>
+
+  <script>
+    const colorTokens = {
+      primary: [
+        { name: 'Color/Primary/Default', css: '--color-primary-default', val: '#1677FF', ref: 'Color/Blue/500' },
+        { name: 'Color/Primary/Hover', css: '--color-primary-hover', val: '#4096FF', ref: 'Color/Blue/400' },
+        { name: 'Color/Primary/Active', css: '--color-primary-active', val: '#0958D9', ref: 'Color/Blue/600' },
+        { name: 'Color/Primary/Bg/Default', css: '--color-primary-bg-default', val: '#E6F4FF', ref: 'Color/Blue/50' },
+        { name: 'Color/Primary/Bg/Hover', css: '--color-primary-bg-hover', val: '#BAE0FF', ref: 'Color/Blue/100' },
+        { name: 'Color/Primary/Border/Default', css: '--color-primary-border-default', val: '#91CAFF', ref: 'Color/Blue/200' },
+        { name: 'Color/Primary/Border/Hover', css: '--color-primary-border-hover', val: '#69B1FF', ref: 'Color/Blue/300' },
+      ],
+      success: [
+        { name: 'Color/Functional/Success/Default', css: '--color-functional-success-default', val: '#52C41A', ref: 'Color/Green/500' },
+        { name: 'Color/Functional/Success/Hover', css: '--color-functional-success-hover', val: '#73D13D', ref: 'Color/Green/400' },
+        { name: 'Color/Functional/Success/Active', css: '--color-functional-success-active', val: '#389E0D', ref: 'Color/Green/600' },
+        { name: 'Color/Functional/Success/Bg/Default', css: '--color-functional-success-bg-default', val: '#F6FFED', ref: 'Color/Green/50' },
+        { name: 'Color/Functional/Success/Bg/Hover', css: '--color-functional-success-bg-hover', val: '#D9F7BE', ref: 'Color/Green/100' },
+        { name: 'Color/Functional/Success/Border/Default', css: '--color-functional-success-border-default', val: '#B7EB8F', ref: 'Color/Green/200' },
+        { name: 'Color/Functional/Success/Border/Hover', css: '--color-functional-success-border-hover', val: '#95DE64', ref: 'Color/Green/300' },
+      ],
+      warning: [
+        { name: 'Color/Functional/Warning/Default', css: '--color-functional-warning-default', val: '#FAAD14', ref: 'Color/Gold/500' },
+        { name: 'Color/Functional/Warning/Hover', css: '--color-functional-warning-hover', val: '#FFC53D', ref: 'Color/Gold/400' },
+        { name: 'Color/Functional/Warning/Active', css: '--color-functional-warning-active', val: '#D48806', ref: 'Color/Gold/600' },
+        { name: 'Color/Functional/Warning/Bg/Default', css: '--color-functional-warning-bg-default', val: '#FEFBE6', ref: 'Color/Gold/50' },
+        { name: 'Color/Functional/Warning/Bg/Hover', css: '--color-functional-warning-bg-hover', val: '#FFF1B8', ref: 'Color/Gold/100' },
+        { name: 'Color/Functional/Warning/Border/Default', css: '--color-functional-warning-border-default', val: '#FFE58F', ref: 'Color/Gold/200' },
+        { name: 'Color/Functional/Warning/Border/Hover', css: '--color-functional-warning-border-hover', val: '#FFD666', ref: 'Color/Gold/300' },
+      ],
+      danger: [
+        { name: 'Color/Functional/Danger/Default', css: '--color-functional-danger-default', val: '#F5222D', ref: 'Color/Red/500' },
+        { name: 'Color/Functional/Danger/Hover', css: '--color-functional-danger-hover', val: '#FF4D4F', ref: 'Color/Red/400' },
+        { name: 'Color/Functional/Danger/Active', css: '--color-functional-danger-active', val: '#CF1322', ref: 'Color/Red/600' },
+        { name: 'Color/Functional/Danger/Bg/Default', css: '--color-functional-danger-bg-default', val: '#FFF1F0', ref: 'Color/Red/50' },
+        { name: 'Color/Functional/Danger/Bg/Hover', css: '--color-functional-danger-bg-hover', val: '#FFCCC7', ref: 'Color/Red/100' },
+        { name: 'Color/Functional/Danger/Border/Default', css: '--color-functional-danger-border-default', val: '#FFA39E', ref: 'Color/Red/200' },
+        { name: 'Color/Functional/Danger/Border/Hover', css: '--color-functional-danger-border-hover', val: '#FF7875', ref: 'Color/Red/300' },
+      ],
+      info: [
+        { name: 'Color/Functional/Info/Default', css: '--color-functional-info-default', val: '#1677FF', ref: 'Color/Blue/500' },
+        { name: 'Color/Functional/Info/Hover', css: '--color-functional-info-hover', val: '#4096FF', ref: 'Color/Blue/400' },
+        { name: 'Color/Functional/Info/Active', css: '--color-functional-info-active', val: '#0958D9', ref: 'Color/Blue/600' },
+        { name: 'Color/Functional/Info/Bg/Default', css: '--color-functional-info-bg-default', val: '#E6F4FF', ref: 'Color/Blue/50' },
+        { name: 'Color/Functional/Info/Bg/Hover', css: '--color-functional-info-bg-hover', val: '#BAE0FF', ref: 'Color/Blue/100' },
+        { name: 'Color/Functional/Info/Border/Default', css: '--color-functional-info-border-default', val: '#91CAFF', ref: 'Color/Blue/200' },
+        { name: 'Color/Functional/Info/Border/Hover', css: '--color-functional-info-border-hover', val: '#69B1FF', ref: 'Color/Blue/300' },
+      ],
+      text: [
+        { name: 'Color/Text/Primary', css: '--color-text-primary', val: 'rgba(0, 0, 0, 0.88)', sample: '一级主要文本 Primary Text（88%）' },
+        { name: 'Color/Text/Secondary', css: '--color-text-secondary', val: 'rgba(0, 0, 0, 0.65)', sample: '二级次要文本 Secondary Text（65%）' },
+        { name: 'Color/Text/Tertiary', css: '--color-text-tertiary', val: 'rgba(0, 0, 0, 0.45)', sample: '三级辅助/占位文本 Tertiary Text（45%）' },
+        { name: 'Color/Text/Quaternary', css: '--color-text-quaternary', val: 'rgba(0, 0, 0, 0.25)', sample: '四级禁用文本 Quaternary Text（25%）' },
+        { name: 'Color/Text/Link/Default', css: '--color-text-link-default', val: '#1677FF', sample: '超链接默认态 Link Default' },
+        { name: 'Color/Text/Link/Hover', css: '--color-text-link-hover', val: '#4096FF', sample: '超链接悬停态 Link Hover' },
+        { name: 'Color/Text/Link/Active', css: '--color-text-link-active', val: '#0958D9', sample: '超链接激活态 Link Active' },
+      ],
+      bg: [
+        { name: 'Color/Background/Container', css: '--color-background-container', val: '#FFFFFF', ref: 'Color/Neutral/0' },
+        { name: 'Color/Background/Elevated', css: '--color-background-elevated', val: '#FFFFFF', ref: 'Color/Neutral/0' },
+        { name: 'Color/Background/Layout', css: '--color-background-layout', val: '#F5F5F5', ref: 'Color/Neutral/150' },
+        { name: 'Color/Background/Canvas', css: '--color-background-canvas', val: '#F8F8F8', ref: 'Color/Neutral/100' },
+        { name: 'Color/Background/Spotlight', css: '--color-background-spotlight', val: 'rgba(0, 0, 0, 0.88)', ref: 'Neutral/900 88%' },
+        { name: 'Color/Background/Mask', css: '--color-background-mask', val: 'rgba(0, 0, 0, 0.45)', ref: 'Neutral/900 45%' },
+      ],
+      border: [
+        { name: 'Color/Border/Default', css: '--color-border-default', val: '#D9D9D9', ref: 'Color/Neutral/300' },
+        { name: 'Color/Border/Secondary', css: '--color-border-secondary', val: '#F0F0F0', ref: 'Color/Neutral/200' },
+        { name: 'Color/Border/Split', css: '--color-border-split', val: 'rgba(0, 0, 0, 0.06)', ref: 'Neutral/900 6%' },
+        { name: 'Color/Border/Inverse', css: '--color-border-inverse', val: '#FFFFFF', ref: 'Color/Neutral/0' },
+      ],
+      fill: [
+        { name: 'Color/Fill/Default', css: '--color-fill-default', val: 'rgba(0, 0, 0, 0.15)', ref: 'Neutral/900 15%' },
+        { name: 'Color/Fill/Secondary', css: '--color-fill-secondary', val: 'rgba(0, 0, 0, 0.06)', ref: 'Neutral/900 6%' },
+        { name: 'Color/Fill/Tertiary', css: '--color-fill-tertiary', val: 'rgba(0, 0, 0, 0.04)', ref: 'Neutral/900 4%' },
+        { name: 'Color/Fill/Quaternary', css: '--color-fill-quaternary', val: 'rgba(0, 0, 0, 0.02)', ref: 'Neutral/900 2%' },
+      ]
+    };
+
+    const typoMeta = [
+      { name: 'Typography/Font-Family/Sans', css: '--font-family-sans', val: 'SF Pro', sample: 'Next Design System 2026' },
+      { name: 'Typography/Font-Family/Sans SC', css: '--font-family-sans-sc', val: 'PingFang SC', sample: '下一代企业级设计系统' },
+      { name: 'Typography/Font-Family/Number', css: '--font-family-number', val: 'DIN', sample: '1,234,567.89' },
+      { name: 'Typography/Font-Weight/Regular', css: '--font-weight-regular', val: '400', weight: 400, sample: 'Regular 400 常规字重' },
+      { name: 'Typography/Font-Weight/Medium', css: '--font-weight-medium', val: '500', weight: 500, sample: 'Medium 500 中等字重' },
+      { name: 'Typography/Font-Weight/Bold', css: '--font-weight-bold', val: '600', weight: 600, sample: 'Bold 600 粗体字重' },
+    ];
+
+    const typoScale = [
+      { label: 'Heading H1', sizeName: 'Typography/Font-Size/Heading/H1', lhName: 'Typography/Line-Height/Heading/H1', size: 38, lh: 46, weight: 600 },
+      { label: 'Heading H2', sizeName: 'Typography/Font-Size/Heading/H2', lhName: 'Typography/Line-Height/Heading/H2', size: 30, lh: 38, weight: 600 },
+      { label: 'Heading H3', sizeName: 'Typography/Font-Size/Heading/H3', lhName: 'Typography/Line-Height/Heading/H3', size: 24, lh: 32, weight: 600 },
+      { label: 'Heading H4', sizeName: 'Typography/Font-Size/Heading/H4', lhName: 'Typography/Line-Height/Heading/H4', size: 20, lh: 28, weight: 600 },
+      { label: 'Heading H5', sizeName: 'Typography/Font-Size/Heading/H5', lhName: 'Typography/Line-Height/Heading/H5', size: 16, lh: 24, weight: 600 },
+      { label: 'Body XL', sizeName: 'Typography/Font-Size/Body/XL', lhName: 'Typography/Line-Height/Body/XL', size: 20, lh: 28, weight: 400 },
+      { label: 'Body L', sizeName: 'Typography/Font-Size/Body/L', lhName: 'Typography/Line-Height/Body/L', size: 16, lh: 24, weight: 400 },
+      { label: 'Body M', sizeName: 'Typography/Font-Size/Body/M', lhName: 'Typography/Line-Height/Body/M', size: 14, lh: 22, weight: 400 },
+      { label: 'Body S', sizeName: 'Typography/Font-Size/Body/S', lhName: 'Typography/Line-Height/Body/S', size: 12, lh: 20, weight: 400 },
+      { label: 'Body XS', sizeName: 'Typography/Font-Size/Body/XS', lhName: 'Typography/Line-Height/Body/XS', size: 10, lh: 18, weight: 400 },
+    ];
+
+    const radiusTokens = [
+      { name: 'Dimensions/Radius/None', css: '--radius-none', val: 0 },
+      { name: 'Dimensions/Radius/XS', css: '--radius-xs', val: 2 },
+      { name: 'Dimensions/Radius/SM', css: '--radius-sm', val: 4 },
+      { name: 'Dimensions/Radius/MD', css: '--radius-md', val: 6 },
+      { name: 'Dimensions/Radius/LG', css: '--radius-lg', val: 8 },
+      { name: 'Dimensions/Radius/XL', css: '--radius-xl', val: 12 },
+      { name: 'Dimensions/Radius/2XL', css: '--radius-2xl', val: 16 },
+      { name: 'Dimensions/Radius/Full', css: '--radius-full', val: 999 },
+    ];
+
+    const spacingTokens = [
+      { name: 'Dimensions/Spacing/None', css: '--spacing-none', val: 0 },
+      { name: 'Dimensions/Spacing/2XS', css: '--spacing-2xs', val: 2 },
+      { name: 'Dimensions/Spacing/XS', css: '--spacing-xs', val: 4 },
+      { name: 'Dimensions/Spacing/SM', css: '--spacing-sm', val: 8 },
+      { name: 'Dimensions/Spacing/MD', css: '--spacing-md', val: 16 },
+      { name: 'Dimensions/Spacing/LG', css: '--spacing-lg', val: 24 },
+      { name: 'Dimensions/Spacing/XL', css: '--spacing-xl', val: 32 },
+      { name: 'Dimensions/Spacing/2XL', css: '--spacing-2xl', val: 48 },
+      { name: 'Dimensions/Spacing/3XL', css: '--spacing-3xl', val: 64 },
+    ];
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+
+    function copyText(text) {
+      navigator.clipboard?.writeText(text).then(() => showToast(`已复制: ${text}`)).catch(() => showToast(text));
+    }
+
+    function renderSwatches(containerId, items) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = items.map(item => `
+        <div class="swatch-card" data-search="${(item.name + ' ' + item.val + ' ' + (item.ref || '')).toLowerCase()}" onclick="copyText('var(${item.css})')">
+          <div class="swatch-color">
+            <div class="swatch-fill" style="background: ${item.val};"></div>
+          </div>
+          <div class="swatch-body">
+            <div class="swatch-name">${item.name}</div>
+            <div class="swatch-meta">
+              <span>${item.val}</span>
+              <span>${item.ref || ''}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    renderSwatches('grid-primary', colorTokens.primary);
+    renderSwatches('grid-success', colorTokens.success);
+    renderSwatches('grid-warning', colorTokens.warning);
+    renderSwatches('grid-danger', colorTokens.danger);
+    renderSwatches('grid-info', colorTokens.info);
+    renderSwatches('grid-bg', colorTokens.bg);
+    renderSwatches('grid-border', colorTokens.border);
+    renderSwatches('grid-fill', colorTokens.fill);
+
+    // Text hierarchy
+    document.getElementById('list-text').innerHTML = colorTokens.text.map(item => `
+      <div class="text-row" data-search="${(item.name + ' ' + item.val).toLowerCase()}" onclick="copyText('var(${item.css})')">
+        <span style="color: ${item.val}; font-weight: 500;">${item.sample}</span>
+        <span class="token-tag">${item.name} · ${item.val}</span>
+      </div>
+    `).join('');
+
+    // Typography Meta
+    document.getElementById('list-typo-meta').innerHTML = typoMeta.map(item => `
+      <div class="type-row" data-search="${(item.name + ' ' + item.val).toLowerCase()}" onclick="copyText('var(${item.css})')">
+        <span class="token-tag">${item.name}</span>
+        <span style="font-family: ${item.name.includes('Number') ? 'var(--font-family-number)' : 'var(--font-family-sans)'}; font-weight: ${item.weight || 400}; font-size: 16px;">
+          ${item.sample}
+        </span>
+        <span class="spec-num">${item.val}</span>
+      </div>
+    `).join('');
+
+    // Typography Scale
+    document.getElementById('list-typo-scale').innerHTML = typoScale.map(item => `
+      <div class="type-row" data-search="${(item.label + ' ' + item.sizeName + ' ' + item.lhName).toLowerCase()}" onclick="copyText('${item.size}px / ${item.lh}px')">
+        <div>
+          <div style="font-weight: 600; font-size: 13px;">${item.label}</div>
+          <div class="token-tag">${item.sizeName.replace('Typography/Font-Size/', '')}</div>
+        </div>
+        <div style="font-size: ${item.size}px; line-height: ${item.lh}px; font-weight: ${item.weight};">
+          Design System 设计规范
+        </div>
+        <span class="spec-num">${item.size}px / ${item.lh}px</span>
+      </div>
+    `).join('');
+
+    // Radius
+    document.getElementById('grid-radius').innerHTML = radiusTokens.map(item => `
+      <div class="radius-card" data-search="${(item.name + ' ' + item.val).toLowerCase()}" onclick="copyText('var(${item.css})')">
+        <div class="radius-box" style="border-radius: ${item.val}px;"></div>
+        <div class="swatch-name">${item.name.replace('Dimensions/', '')}</div>
+        <div class="spec-num">${item.val}px</div>
+      </div>
+    `).join('');
+
+    // Spacing
+    document.getElementById('list-spacing').innerHTML = spacingTokens.map(item => `
+      <div class="spacing-row" data-search="${(item.name + ' ' + item.val).toLowerCase()}" onclick="copyText('var(${item.css})')">
+        <span class="token-tag">${item.name}</span>
+        <span class="spec-num" style="text-align: left;">${item.val}px</span>
+        <div class="spacing-bar" style="width: ${Math.max(item.val * 4, 2)}px; opacity: ${item.val === 0 ? 0.2 : 1};"></div>
+      </div>
+    `).join('');
+
+    // CSS Export Preview
+    const styleTag = document.querySelector('style').textContent;
+    const rootMatch = styleTag.match(/:root\s*\{[\s\S]*?\n\s*\}/);
+    const rootCss = rootMatch ? rootMatch[0].replace(/^    /gm, '') : '';
+    document.getElementById('cssPreview').textContent = rootCss;
+    document.getElementById('copyCssBtn').addEventListener('click', () => copyText(rootCss));
+
+    // Search Filter
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll('[data-search]').forEach(el => {
+        el.classList.toggle('hidden', q !== '' && !el.dataset.search.includes(q));
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+:root {
+  /* ================= Color: Primary ================= */
+  --color-primary-default: #1677FF;
+  --color-primary-hover: #4096FF;
+  --color-primary-active: #0958D9;
+  --color-primary-bg-default: #E6F4FF;
+  --color-primary-bg-hover: #BAE0FF;
+  --color-primary-border-default: #91CAFF;
+  --color-primary-border-hover: #69B1FF;
+
+  /* ================= Color: Functional - Success ================= */
+  --color-functional-success-default: #52C41A;
+  --color-functional-success-hover: #73D13D;
+  --color-functional-success-active: #389E0D;
+  --color-functional-success-bg-default: #F6FFED;
+  --color-functional-success-bg-hover: #D9F7BE;
+  --color-functional-success-border-default: #B7EB8F;
+  --color-functional-success-border-hover: #95DE64;
+
+  /* ================= Color: Functional - Warning ================= */
+  --color-functional-warning-default: #FAAD14;
+  --color-functional-warning-hover: #FFC53D;
+  --color-functional-warning-active: #D48806;
+  --color-functional-warning-bg-default: #FEFBE6;
+  --color-functional-warning-bg-hover: #FFF1B8;
+  --color-functional-warning-border-default: #FFE58F;
+  --color-functional-warning-border-hover: #FFD666;
+
+  /* ================= Color: Functional - Danger ================= */
+  --color-functional-danger-default: #F5222D;
+  --color-functional-danger-hover: #FF4D4F;
+  --color-functional-danger-active: #CF1322;
+  --color-functional-danger-bg-default: #FFF1F0;
+  --color-functional-danger-bg-hover: #FFCCC7;
+  --color-functional-danger-border-default: #FFA39E;
+  --color-functional-danger-border-hover: #FF7875;
+
+  /* ================= Color: Functional - Info ================= */
+  --color-functional-info-default: #1677FF;
+  --color-functional-info-hover: #4096FF;
+  --color-functional-info-active: #0958D9;
+  --color-functional-info-bg-default: #E6F4FF;
+  --color-functional-info-bg-hover: #BAE0FF;
+  --color-functional-info-border-default: #91CAFF;
+  --color-functional-info-border-hover: #69B1FF;
+
+  /* ================= Color: Text ================= */
+  --color-text-primary: rgba(0, 0, 0, 0.88);
+  --color-text-secondary: rgba(0, 0, 0, 0.65);
+  --color-text-tertiary: rgba(0, 0, 0, 0.45);
+  --color-text-quaternary: rgba(0, 0, 0, 0.25);
+  --color-text-link-default: #1677FF;
+  --color-text-link-hover: #4096FF;
+  --color-text-link-active: #0958D9;
+
+  /* ================= Color: Background ================= */
+  --color-background-container: #FFFFFF;
+  --color-background-elevated: #FFFFFF;
+  --color-background-layout: #F5F5F5;
+  --color-background-canvas: #F8F8F8;
+  --color-background-spotlight: rgba(0, 0, 0, 0.88);
+  --color-background-mask: rgba(0, 0, 0, 0.45);
+
+  /* ================= Color: Border ================= */
+  --color-border-default: #D9D9D9;
+  --color-border-secondary: #F0F0F0;
+  --color-border-split: rgba(0, 0, 0, 0.06);
+  --color-border-inverse: #FFFFFF;
+
+  /* ================= Color: Fill ================= */
+  --color-fill-default: rgba(0, 0, 0, 0.15);
+  --color-fill-secondary: rgba(0, 0, 0, 0.06);
+  --color-fill-tertiary: rgba(0, 0, 0, 0.04);
+  --color-fill-quaternary: rgba(0, 0, 0, 0.02);
+
+  /* ================= Typography ================= */
+  --font-family-sans: "SF Pro", -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  --font-family-sans-sc: "PingFang SC", "SF Pro", -apple-system, sans-serif;
+  --font-family-number: "DIN", "SF Pro", tabular-nums, sans-serif;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 600;
+
+  --font-size-heading-h1: 38px;
+  --line-height-heading-h1: 46px;
+  --font-size-heading-h2: 30px;
+  --line-height-heading-h2: 38px;
+  --font-size-heading-h3: 24px;
+  --line-height-heading-h3: 32px;
+  --font-size-heading-h4: 20px;
+  --line-height-heading-h4: 28px;
+  --font-size-heading-h5: 16px;
+  --line-height-heading-h5: 24px;
+
+  --font-size-body-xl: 20px;
+  --line-height-body-xl: 28px;
+  --font-size-body-l: 16px;
+  --line-height-body-l: 24px;
+  --font-size-body-m: 14px;
+  --line-height-body-m: 22px;
+  --font-size-body-s: 12px;
+  --line-height-body-s: 20px;
+  --font-size-body-xs: 10px;
+  --line-height-body-xs: 18px;
+
+  /* ================= Dimensions: Radius ================= */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-full: 999px;
+
+  /* ================= Dimensions: Spacing ================= */
+  --spacing-none: 0px;
+  --spacing-2xs: 2px;
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+}

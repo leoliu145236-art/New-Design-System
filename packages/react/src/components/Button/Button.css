@@ -1,0 +1,98 @@
+.nd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  font-family: var(--font-family-sans);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.nd-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.nd-btn--sm {
+  height: 28px;
+  padding: 0 var(--spacing-sm);
+  font-size: var(--font-size-body-s);
+  line-height: var(--line-height-body-s);
+}
+
+.nd-btn--md {
+  height: 36px;
+  padding: 0 var(--spacing-md);
+  font-size: var(--font-size-body-m);
+  line-height: var(--line-height-body-m);
+}
+
+.nd-btn--lg {
+  height: 44px;
+  padding: 0 var(--spacing-lg);
+  font-size: var(--font-size-body-l);
+  line-height: var(--line-height-body-l);
+}
+
+.nd-btn--default {
+  background-color: var(--color-background-container);
+  color: var(--color-text-primary);
+  border-color: var(--color-border-default);
+}
+
+.nd-btn--default:hover:not(:disabled) {
+  color: var(--color-primary-hover);
+  border-color: var(--color-primary-border-hover);
+}
+
+.nd-btn--default:active:not(:disabled) {
+  color: var(--color-primary-active);
+  border-color: var(--color-primary-active);
+}
+
+.nd-btn--primary {
+  background-color: var(--color-primary-default);
+  color: var(--color-border-inverse);
+  border-color: var(--color-primary-default);
+}
+
+.nd-btn--primary:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.nd-btn--primary:active:not(:disabled) {
+  background-color: var(--color-primary-active);
+  border-color: var(--color-primary-active);
+}
+
+.nd-btn--ghost {
+  background-color: transparent;
+  color: var(--color-text-primary);
+  border-color: transparent;
+}
+
+.nd-btn--ghost:hover:not(:disabled) {
+  background-color: var(--color-fill-tertiary);
+}
+
+.nd-btn--danger {
+  background-color: var(--color-functional-danger-default);
+  color: var(--color-border-inverse);
+  border-color: var(--color-functional-danger-default);
+}
+
+.nd-btn--danger:hover:not(:disabled) {
+  background-color: var(--color-functional-danger-hover);
+  border-color: var(--color-functional-danger-hover);
+}
+
+.nd-btn--danger:active:not(:disabled) {
+  background-color: var(--color-functional-danger-active);
+  border-color: var(--color-functional-danger-active);
+}

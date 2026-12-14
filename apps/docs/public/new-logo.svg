@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 198 56" width="198" height="56" fill="none" role="img" aria-label="New AI Tech Logo">
+  <defs>
+    <!-- Dark tech container background -->
+    <linearGradient id="new-bg-grad" x1="4" y1="4" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B132B" />
+      <stop offset="55%" stop-color="#0F1C3F" />
+      <stop offset="100%" stop-color="#17163B" />
+    </linearGradient>
+
+    <!-- Ambient AI glow inside mark -->
+    <radialGradient id="new-ambient-glow" cx="72%" cy="24%" r="65%">
+      <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.34" />
+      <stop offset="55%" stop-color="#1677FF" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Border & neural ribbon gradient -->
+    <linearGradient id="new-ai-grad" x1="8" y1="8" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00E5FF" />
+      <stop offset="50%" stop-color="#1677FF" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
+
+    <!-- Diagonal energy stream -->
+    <linearGradient id="new-stream-grad" x1="16" y1="16" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38F2FF" />
+      <stop offset="52%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#A855F7" />
+    </linearGradient>
+
+    <!-- Vertical pillars subtle gradient -->
+    <linearGradient id="new-pillar-grad" x1="16" y1="16" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0F7FF" />
+      <stop offset="100%" stop-color="#93C5FD" />
+    </linearGradient>
+
+    <!-- AI Sparkle gradient -->
+    <linearGradient id="new-spark-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00E5FF" />
+      <stop offset="50%" stop-color="#1677FF" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+
+    <!-- Soft glow filter for neural ribbon -->
+    <filter id="new-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1.6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Logo Mark (48x48) -->
+  <g id="new-logo-mark">
+    <rect x="4" y="4" width="48" height="48" rx="14" fill="url(#new-bg-grad)" />
+    <rect x="4" y="4" width="48" height="48" rx="14" fill="url(#new-ambient-glow)" />
+    <rect x="4.75" y="4.75" width="46.5" height="46.5" rx="13.25" stroke="url(#new-ai-grad)" stroke-opacity="0.55" stroke-width="1.5" />
+
+    <!-- Subtle tech grid accent -->
+    <path d="M12 28H44" stroke="#38BDF8" stroke-opacity="0.08" stroke-width="1" />
+    <path d="M28 12V44" stroke="#38BDF8" stroke-opacity="0.08" stroke-width="1" />
+
+    <!-- Left & Right N Pillars -->
+    <path d="M17.5 38.5V18.5" stroke="url(#new-pillar-grad)" stroke-width="4.6" stroke-linecap="round" />
+    <path d="M38.5 38.5V24.5" stroke="url(#new-pillar-grad)" stroke-opacity="0.92" stroke-width="4.6" stroke-linecap="round" />
+
+    <!-- Diagonal Neural Ribbon -->
+    <path d="M17.5 18.5L38.5 38.5" stroke="url(#new-stream-grad)" stroke-width="4.6" stroke-linecap="round" filter="url(#new-glow)" />
+
+    <!-- AI Sparkle Node (Top Right of N) -->
+    <path d="M38.5 11.2Q38.5 16.5 43.8 16.5Q38.5 16.5 38.5 21.8Q38.5 16.5 33.2 16.5Q38.5 16.5 38.5 11.2Z" fill="#E0F9FF" />
+  </g>
+
+  <!-- Custom Geometric Wordmark: "New" -->
+  <g id="new-wordmark" stroke="#0F172A" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- N -->
+    <path d="M72.2 39.8V16.2L91.8 39.8V16.2" />
+    <!-- e -->
+    <path d="M106.4 31.4H124.2A8.9 8.4 0 1 0 122.4 36.6" />
+    <!-- w -->
+    <path d="M137.4 23.2L144.6 39.8L152.4 24.4L160.2 39.8L167.4 23.2" />
+  </g>
+
+  <!-- Accent AI Sparkle beside Wordmark -->
+  <path d="M179.5 11.5Q179.5 17.5 185.5 17.5Q179.5 17.5 179.5 23.5Q179.5 17.5 173.5 17.5Q179.5 17.5 179.5 11.5Z" fill="url(#new-spark-grad)" />
+</svg>

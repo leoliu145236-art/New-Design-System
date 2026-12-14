@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-label="New AI Icon">
+  <defs>
+    <!-- Left pillar gradient -->
+    <linearGradient id="new-t-left" x1="11.5" y1="8" x2="11.5" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00C6FF" />
+      <stop offset="55%" stop-color="#1677FF" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+
+    <!-- Right pillar gradient -->
+    <linearGradient id="new-t-right" x1="35.5" y1="22" x2="35.5" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
+
+    <!-- Diagonal AI neural ribbon gradient -->
+    <linearGradient id="new-t-ribbon" x1="11.5" y1="11.5" x2="35.5" y2="38.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00E5FF" />
+      <stop offset="48%" stop-color="#1677FF" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
+
+    <!-- AI 4-point sparkle gradient -->
+    <linearGradient id="new-t-spark" x1="27.9" y1="3.9" x2="43.1" y2="19.1" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00E5FF" />
+      <stop offset="55%" stop-color="#1677FF" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+  </defs>
+
+  <!-- Left Pillar of N -->
+  <path d="M11.5 38.5V11.5" stroke="url(#new-t-left)" stroke-width="7.4" stroke-linecap="round" />
+
+  <!-- Right Pillar of N -->
+  <path d="M35.5 38.5V25.2" stroke="url(#new-t-right)" stroke-width="7.4" stroke-linecap="round" />
+
+  <!-- Diagonal Neural Ribbon -->
+  <path d="M11.5 11.5L35.5 38.5" stroke="url(#new-t-ribbon)" stroke-width="7.4" stroke-linecap="round" />
+
+  <!-- AI Sparkle (*) -->
+  <path d="M35.5 3.9Q35.5 11.5 43.1 11.5Q35.5 11.5 35.5 19.1Q35.5 11.5 27.9 11.5Q35.5 11.5 35.5 3.9Z" fill="url(#new-t-spark)" />
+</svg>

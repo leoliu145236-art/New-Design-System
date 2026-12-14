@@ -79,6 +79,36 @@ export const cssVars = {
     "2xl": "var(--spacing-2xl)",
     "3xl": "var(--spacing-3xl)",
   },
+  controlHeight: {
+    sm: "var(--control-height-sm)",
+    md: "var(--control-height-md)",
+    lg: "var(--control-height-lg)",
+  },
+  motion: {
+    duration: {
+      fast: "var(--motion-duration-fast)",
+      base: "var(--motion-duration-base)",
+      slow: "var(--motion-duration-slow)",
+      spin: "var(--motion-duration-spin)",
+    },
+    easing: {
+      standard: "var(--motion-easing-standard)",
+      ease: "var(--motion-easing-ease)",
+      linear: "var(--motion-easing-linear)",
+    },
+  },
+  opacity: {
+    disabled: "var(--opacity-disabled)",
+    loading: "var(--opacity-loading)",
+    subtle: "var(--opacity-subtle)",
+  },
+  shadow: {
+    sm: "var(--shadow-sm)",
+    md: "var(--shadow-md)",
+    lg: "var(--shadow-lg)",
+    focusRing: "var(--shadow-focus-ring)",
+    focusRingDanger: "var(--shadow-focus-ring-danger)",
+  },
 } as const;
 
 export type CssVars = typeof cssVars;

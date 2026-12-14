@@ -124,4 +124,30 @@
   --spacing-xl: 32px;
   --spacing-2xl: 48px;
   --spacing-3xl: 64px;
+
+  /* ================= Dimensions: Control Height ================= */
+  --control-height-sm: 32px;
+  --control-height-md: 36px;
+  --control-height-lg: 40px;
+
+  /* ================= Motion ================= */
+  --motion-duration-fast: 150ms;
+  --motion-duration-base: 240ms;
+  --motion-duration-slow: 360ms;
+  --motion-duration-spin: 750ms;
+  --motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --motion-easing-ease: ease;
+  --motion-easing-linear: linear;
+
+  /* ================= Opacity ================= */
+  --opacity-disabled: 0.45;
+  --opacity-loading: 0.72;
+  --opacity-subtle: 0.25;
+
+  /* ================= Shadow / Elevation ================= */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --shadow-focus-ring: 0 0 0 1px var(--color-primary-default);
+  --shadow-focus-ring-danger: 0 0 0 1px var(--color-functional-danger-default);
 }

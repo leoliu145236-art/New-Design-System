@@ -1,0 +1,136 @@
+.nd-date-field {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  font-family: var(--font-family-sans);
+  min-width: 0;
+}
+
+.nd-date-field--full-width {
+  display: flex;
+  width: 100%;
+}
+
+.nd-date-field--disabled {
+  opacity: var(--opacity-disabled);
+}
+
+.nd-date-field__group {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  min-width: 220px;
+  height: var(--control-height-md);
+  padding: 0 calc(var(--spacing-sm) + var(--spacing-xs));
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-background-container);
+  color: var(--color-text-primary);
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-ease),
+    border-color var(--motion-duration-fast) var(--motion-easing-ease),
+    box-shadow var(--motion-duration-fast) var(--motion-easing-ease);
+}
+
+.nd-date-field__group--full-width {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+}
+
+.nd-date-field__group:hover:not(.nd-date-field__group--disabled):not(.nd-date-field__group--readonly):not(.nd-date-field__group--invalid) {
+  border-color: var(--color-primary-default);
+}
+
+.nd-date-field__group:focus-within:not(.nd-date-field__group--disabled):not(.nd-date-field__group--invalid) {
+  border-color: var(--color-primary-default);
+  box-shadow: var(--shadow-focus-ring);
+}
+
+.nd-date-field__group--invalid {
+  border-color: var(--color-functional-danger-default);
+}
+
+.nd-date-field__group--invalid:hover:not(.nd-date-field__group--disabled):not(.nd-date-field__group--readonly) {
+  border-color: var(--color-functional-danger-hover);
+}
+
+.nd-date-field__group--invalid:focus-within:not(.nd-date-field__group--disabled) {
+  border-color: var(--color-functional-danger-default);
+  box-shadow: var(--shadow-focus-ring-danger);
+}
+
+.nd-date-field__group--readonly:not(.nd-date-field__group--disabled) {
+  background-color: var(--color-background-canvas);
+}
+
+.nd-date-field__group--disabled {
+  background-color: var(--color-fill-tertiary);
+  cursor: not-allowed;
+}
+
+.nd-date-field__prefix,
+.nd-date-field__suffix {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-body-s);
+  flex-shrink: 0;
+}
+
+.nd-date-field__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  font-family: var(--font-family-number);
+  font-size: var(--font-size-body-m);
+  line-height: var(--line-height-body-m);
+}
+
+.nd-date-field__segment {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 3px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+  outline: none;
+  cursor: text;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-ease),
+    color var(--motion-duration-fast) var(--motion-easing-ease);
+}
+
+.nd-date-field__segment[data-placeholder="true"] {
+  color: var(--color-text-tertiary);
+}
+
+.nd-date-field__segment[data-type="literal"] {
+  padding: 0 2px;
+  color: var(--color-text-tertiary);
+  cursor: default;
+}
+
+.nd-date-field__segment[data-editable="true"]:focus {
+  background-color: var(--color-primary-default);
+  color: var(--color-border-inverse);
+}
+
+.nd-date-field__group--invalid .nd-date-field__segment[data-editable="true"]:focus {
+  background-color: var(--color-functional-danger-default);
+  color: var(--color-border-inverse);
+}
+
+.nd-date-field__segment[data-disabled="true"] {
+  cursor: not-allowed;
+}
+
+.nd-date-field__segment[data-readonly="true"] {
+  cursor: default;
+}

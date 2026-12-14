@@ -1,0 +1,160 @@
+.nd-search-field {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-xs);
+  font-family: var(--font-family-sans);
+}
+
+.nd-search-field--full-width {
+  display: flex;
+  width: 100%;
+}
+
+.nd-search-field--disabled {
+  opacity: var(--opacity-disabled);
+}
+
+.nd-search-field__group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: 260px;
+  max-width: 100%;
+  height: var(--control-height-md);
+  padding: 0 calc(var(--spacing-sm) + var(--spacing-xs));
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-ease),
+    border-color var(--motion-duration-fast) var(--motion-easing-ease),
+    box-shadow var(--motion-duration-fast) var(--motion-easing-ease);
+}
+
+.nd-search-field__group--full-width {
+  display: flex;
+  width: 100%;
+}
+
+/* ================= Variant: Primary ================= */
+.nd-search-field__group--primary {
+  background-color: var(--color-background-container);
+  border-color: var(--color-border-default);
+}
+
+.nd-search-field__group--primary:hover:not(.nd-search-field__group--disabled):not(
+    .nd-search-field__group--invalid
+  ) {
+  border-color: var(--color-primary-default);
+}
+
+/* ================= Focus State ================= */
+.nd-search-field__group:focus-within:not(.nd-search-field__group--disabled) {
+  border-color: var(--color-primary-default);
+  box-shadow: var(--shadow-focus-ring);
+}
+
+/* ================= Invalid & Disabled States ================= */
+.nd-search-field__group--invalid {
+  border-color: var(--color-functional-danger-default);
+}
+
+.nd-search-field__group--invalid:hover:not(.nd-search-field__group--disabled) {
+  border-color: var(--color-functional-danger-hover);
+}
+
+.nd-search-field__group--invalid:focus-within:not(.nd-search-field__group--disabled) {
+  border-color: var(--color-functional-danger-default);
+  box-shadow: var(--shadow-focus-ring-danger);
+}
+
+.nd-search-field__group--disabled {
+  background-color: var(--color-fill-tertiary);
+  cursor: not-allowed;
+}
+
+/* ================= Leading Icon ================= */
+.nd-search-field__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--color-text-tertiary);
+}
+
+.nd-search-field__icon > svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* ================= Input ================= */
+.nd-search-field__input {
+  flex: 1 1 0%;
+  min-width: 0;
+  height: 100%;
+  padding: var(--spacing-none);
+  border: none;
+  background: transparent;
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-body-m);
+  line-height: var(--line-height-body-m);
+  color: var(--color-text-primary);
+  outline: none;
+  box-shadow: none;
+}
+
+.nd-search-field__input::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.nd-search-field__input::-webkit-search-decoration,
+.nd-search-field__input::-webkit-search-cancel-button,
+.nd-search-field__input::-webkit-search-results-button,
+.nd-search-field__input::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.nd-search-field__input:disabled {
+  cursor: not-allowed;
+}
+
+.nd-search-field__input:read-only:not(:disabled) {
+  cursor: default;
+}
+
+/* ================= Clear Button ================= */
+.nd-search-field__clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: var(--spacing-none);
+  border: none;
+  border-radius: var(--radius-full);
+  background-color: var(--color-fill-secondary);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-ease),
+    color var(--motion-duration-fast) var(--motion-easing-ease);
+}
+
+.nd-search-field__clear:hover {
+  background-color: var(--color-fill-default);
+  color: var(--color-text-primary);
+}
+
+.nd-search-field__clear:focus-visible {
+  outline: 2px solid var(--color-primary-border-hover);
+  outline-offset: 1px;
+}
+
+.nd-search-field__clear > svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}

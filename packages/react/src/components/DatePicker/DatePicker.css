@@ -1,0 +1,84 @@
+.nd-date-picker {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nd-date-picker--full-width {
+  display: flex;
+  width: 100%;
+}
+
+.nd-date-picker__trigger {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-ease),
+    color var(--motion-duration-fast) var(--motion-easing-ease);
+}
+
+.nd-date-picker__trigger:hover:not(:disabled) {
+  background-color: var(--color-fill-tertiary);
+  color: var(--color-text-primary);
+}
+
+.nd-date-picker__trigger[data-open="true"] {
+  background-color: var(--color-primary-bg-default);
+  color: var(--color-primary-default);
+}
+
+.nd-date-picker__trigger:focus-visible {
+  outline: 2px solid var(--color-primary-border-hover);
+  outline-offset: 1px;
+}
+
+.nd-date-picker__trigger:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+
+.nd-date-picker__trigger-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nd-date-picker__popover {
+  position: absolute;
+  top: calc(100% + var(--spacing-xs));
+  left: 0;
+  z-index: 40;
+  border: 1px solid var(--color-border-secondary);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-background-elevated);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.nd-date-picker__popover > .nd-calendar {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.nd-date-picker__popover-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  padding: calc(var(--spacing-sm) + var(--spacing-xs)) var(--spacing-md);
+  border-top: 1px solid var(--color-border-split);
+  background-color: var(--color-background-container);
+}

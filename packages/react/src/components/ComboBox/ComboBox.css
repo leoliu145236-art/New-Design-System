@@ -1,0 +1,170 @@
+.nd-combobox {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  width: 260px;
+  max-width: 100%;
+  font-family: var(--font-family-sans);
+  box-sizing: border-box;
+}
+
+.nd-combobox--full-width {
+  width: 100%;
+}
+
+.nd-combobox__input-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2xs);
+  width: 100%;
+  padding: 0 8px 0 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-default);
+  background-color: var(--color-background-container);
+  box-sizing: border-box;
+  transition:
+    border-color var(--motion-duration-fast) var(--motion-easing-ease),
+    box-shadow var(--motion-duration-fast) var(--motion-easing-ease);
+}
+
+.nd-combobox__input-group--sm {
+  height: var(--control-height-sm);
+}
+
+.nd-combobox__input-group--md {
+  height: var(--control-height-md);
+}
+
+.nd-combobox__input-group--lg {
+  height: var(--control-height-lg);
+}
+
+.nd-combobox__input-group--primary {
+  background-color: var(--color-background-container);
+  box-shadow: var(--shadow-sm);
+}
+
+.nd-combobox__input-group--secondary {
+  background-color: var(--color-background-canvas);
+  border-color: var(--color-border-secondary);
+  box-shadow: none;
+}
+
+.nd-combobox__input-group:hover:not([data-disabled="true"]) {
+  border-color: var(--color-primary-border-hover);
+}
+
+.nd-combobox__input-group:focus-within,
+.nd-combobox__input-group[data-open="true"] {
+  border-color: var(--color-primary-default);
+  box-shadow: var(--shadow-focus-ring);
+}
+
+.nd-combobox__input-group[data-invalid="true"] {
+  border-color: var(--color-functional-danger-default);
+}
+
+.nd-combobox__input-group[data-invalid="true"]:focus-within {
+  box-shadow: var(--shadow-focus-ring-danger);
+}
+
+.nd-combobox__input-group[data-disabled="true"] {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+
+.nd-combobox__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: var(--font-size-body-m);
+  line-height: var(--line-height-body-m);
+}
+
+.nd-combobox__input-group--sm .nd-combobox__input {
+  font-size: var(--font-size-body-s);
+}
+
+.nd-combobox__input::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.nd-combobox__input:disabled {
+  cursor: not-allowed;
+}
+
+.nd-combobox__clear-btn,
+.nd-combobox__trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-tertiary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-ease),
+    color var(--motion-duration-fast) var(--motion-easing-ease),
+    transform var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.nd-combobox__clear-btn:hover,
+.nd-combobox__trigger:hover:not(:disabled) {
+  background-color: var(--color-fill-secondary);
+  color: var(--color-text-primary);
+}
+
+.nd-combobox__trigger[data-open="true"] svg {
+  transform: rotate(180deg);
+}
+
+.nd-combobox__trigger svg {
+  transition: transform var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.nd-combobox__trigger:disabled {
+  cursor: not-allowed;
+}
+
+.nd-combobox__popover {
+  position: absolute;
+  top: calc(100% + var(--spacing-xs));
+  left: 0;
+  z-index: 60;
+  width: 100%;
+  min-width: 180px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: var(--spacing-xs);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-secondary);
+  background-color: var(--color-background-elevated);
+  box-shadow: var(--shadow-lg);
+  box-sizing: border-box;
+}
+
+.nd-combobox__popover .nd-listbox {
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  background: transparent;
+}
+
+.nd-combobox__empty {
+  padding: 16px 12px;
+  text-align: center;
+  font-size: var(--font-size-body-s);
+  color: var(--color-text-tertiary);
+}

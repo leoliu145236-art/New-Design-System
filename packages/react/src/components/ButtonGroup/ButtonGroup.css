@@ -1,0 +1,188 @@
+.nd-btn-group {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+}
+
+.nd-btn-group--horizontal {
+  flex-direction: row;
+  border-radius: var(--radius-full);
+}
+
+.nd-btn-group--vertical {
+  flex-direction: column;
+  border-radius: var(--radius-full);
+}
+
+.nd-btn-group--full-width {
+  display: flex;
+  width: 100%;
+}
+
+/* Unified outer border for outline button groups so disabled children never fracture the border */
+.nd-btn-group[data-variant="outline"]::after,
+.nd-btn-group[data-variant="default"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--color-border-default);
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.nd-btn-group[data-variant="outline"] > .nd-btn--outline,
+.nd-btn-group[data-variant="outline"] > .nd-btn--default,
+.nd-btn-group[data-variant="default"] > .nd-btn--outline,
+.nd-btn-group[data-variant="default"] > .nd-btn--default {
+  border-color: transparent;
+}
+
+.nd-btn-group > .nd-btn {
+  position: relative;
+  border-radius: var(--radius-none);
+}
+
+.nd-btn-group > .nd-btn:hover:not(:disabled),
+.nd-btn-group > .nd-btn:focus-visible,
+.nd-btn-group > .nd-btn:active:not(:disabled) {
+  z-index: 1;
+}
+
+/* ================= Full Width Distribution ================= */
+.nd-btn-group--full-width.nd-btn-group--horizontal > .nd-btn {
+  flex: 1 1 0%;
+}
+
+.nd-btn-group--full-width.nd-btn-group--vertical > .nd-btn {
+  width: 100%;
+}
+
+/* ================= Horizontal Radius & Outer-Only Border ================= */
+.nd-btn-group--horizontal > .nd-btn:first-child {
+  border-start-start-radius: var(--radius-full);
+  border-end-start-radius: var(--radius-full);
+}
+
+.nd-btn-group--horizontal > .nd-btn:last-child {
+  border-start-end-radius: var(--radius-full);
+  border-end-end-radius: var(--radius-full);
+}
+
+.nd-btn-group--horizontal > .nd-btn:only-child {
+  border-radius: var(--radius-full);
+}
+
+.nd-btn-group--horizontal > .nd-btn:not(:first-child) {
+  border-inline-start-width: 0;
+}
+
+.nd-btn-group--horizontal > .nd-btn:not(:last-child) {
+  border-inline-end-width: 0;
+}
+
+/* ================= Vertical Radius & Outer-Only Border ================= */
+.nd-btn-group--vertical > .nd-btn:first-child {
+  border-start-start-radius: var(--radius-full);
+  border-start-end-radius: var(--radius-full);
+}
+
+.nd-btn-group--vertical > .nd-btn:last-child {
+  border-end-start-radius: var(--radius-full);
+  border-end-end-radius: var(--radius-full);
+}
+
+.nd-btn-group--vertical > .nd-btn:only-child {
+  border-radius: var(--radius-full);
+}
+
+.nd-btn-group--vertical > .nd-btn:not(:first-child) {
+  border-block-start-width: 0;
+}
+
+.nd-btn-group--vertical > .nd-btn:not(:last-child) {
+  border-block-end-width: 0;
+}
+
+/* Keep outer border continuous for outline buttons inside a group */
+.nd-btn-group > .nd-btn--outline:hover:not(:disabled),
+.nd-btn-group > .nd-btn--default:hover:not(:disabled) {
+  background-color: var(--color-fill-tertiary);
+  color: var(--color-primary-hover);
+  border-color: transparent;
+}
+
+.nd-btn-group > .nd-btn--outline:active:not(:disabled),
+.nd-btn-group > .nd-btn--default:active:not(:disabled) {
+  background-color: var(--color-fill-secondary);
+  color: var(--color-primary-active);
+  border-color: transparent;
+}
+
+/* ================= Compound Sub-component: ButtonGroup.Separator ================= */
+.nd-btn-group__separator {
+  position: absolute;
+  pointer-events: none;
+  background-color: var(--color-fill-default);
+  transition: opacity var(--motion-duration-fast) var(--motion-easing-ease);
+}
+
+/* Positioned inside Button (HeroUI compound anatomy) */
+.nd-btn-group--horizontal > .nd-btn > .nd-btn-group__separator {
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 50%;
+}
+
+.nd-btn-group--vertical > .nd-btn > .nd-btn-group__separator {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 1px;
+  width: 65%;
+}
+
+/* Also support direct sibling placement between buttons */
+.nd-btn-group--horizontal > .nd-btn-group__separator {
+  position: static;
+  align-self: center;
+  width: 1px;
+  height: 50%;
+  flex-shrink: 0;
+}
+
+.nd-btn-group--vertical > .nd-btn-group__separator {
+  position: static;
+  align-self: center;
+  height: 1px;
+  width: 65%;
+  flex-shrink: 0;
+}
+
+/* Variant-aware separator colors from local design foundation tokens */
+.nd-btn--primary > .nd-btn-group__separator,
+.nd-btn--danger > .nd-btn-group__separator {
+  background-color: var(--color-border-inverse);
+  opacity: var(--opacity-subtle);
+}
+
+.nd-btn--secondary > .nd-btn-group__separator {
+  background-color: var(--color-primary-border-default);
+}
+
+.nd-btn--danger-light > .nd-btn-group__separator {
+  background-color: var(--color-functional-danger-border-default);
+}
+
+.nd-btn--outline > .nd-btn-group__separator,
+.nd-btn--default > .nd-btn-group__separator {
+  background-color: var(--color-border-default);
+}
+
+/* Hide separator when hideSeparator is true */
+.nd-btn-group--hide-separator .nd-btn-group__separator {
+  display: none;
+}

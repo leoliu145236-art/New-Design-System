@@ -1,0 +1,14 @@
+.nd-error-message {
+  margin: var(--spacing-none);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-body-s);
+  line-height: var(--line-height-body-s);
+  color: var(--color-functional-danger-default);
+}
+
+.nd-error-message > svg {
+  flex-shrink: 0;
+}

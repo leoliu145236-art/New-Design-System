@@ -1,0 +1,194 @@
+.nd-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  width: 100%;
+  min-width: 0;
+}
+
+.nd-tabs--vertical {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--spacing-lg);
+}
+
+.nd-tabs__list-container {
+  display: flex;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nd-tabs__list-container::-webkit-scrollbar {
+  display: none;
+}
+
+.nd-tabs--vertical .nd-tabs__list-container {
+  flex-shrink: 0;
+  overflow-x: visible;
+}
+
+.nd-tabs__list {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2xs);
+}
+
+.nd-tabs--vertical .nd-tabs__list {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* Primary variant (segmented pill track) */
+.nd-tabs--primary .nd-tabs__list {
+  padding: 4px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-fill-tertiary);
+}
+
+.nd-tabs--primary.nd-tabs--vertical .nd-tabs__list {
+  border-radius: var(--radius-xl);
+}
+
+/* Secondary variant (clean underline / side bar) */
+.nd-tabs--secondary .nd-tabs__list {
+  gap: var(--spacing-md);
+  border-bottom: 1px solid var(--color-border-split);
+}
+
+.nd-tabs--secondary.nd-tabs--vertical .nd-tabs__list {
+  gap: var(--spacing-2xs);
+  border-bottom: none;
+  border-right: 1px solid var(--color-border-split);
+  padding-right: var(--spacing-xs);
+}
+
+.nd-tabs__tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  height: 34px;
+  padding: 0 var(--spacing-md);
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-body-m);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--motion-duration-fast) var(--motion-easing-ease);
+}
+
+.nd-tabs--vertical .nd-tabs__tab {
+  justify-content: flex-start;
+  border-radius: var(--radius-lg);
+}
+
+.nd-tabs--secondary .nd-tabs__tab {
+  height: 38px;
+  padding: 0 var(--spacing-xs);
+  border-radius: 0;
+}
+
+.nd-tabs--secondary.nd-tabs--vertical .nd-tabs__tab {
+  height: 36px;
+  padding: 0 var(--spacing-md) 0 var(--spacing-sm);
+}
+
+.nd-tabs__tab > *:not(.nd-tabs__indicator) {
+  position: relative;
+  z-index: 1;
+}
+
+.nd-tabs__tab:hover:not(:disabled):not([data-selected="true"]) {
+  color: var(--color-text-primary);
+}
+
+.nd-tabs__tab[data-selected="true"] {
+  color: var(--color-text-primary);
+}
+
+.nd-tabs--secondary .nd-tabs__tab[data-selected="true"] {
+  color: var(--color-primary-default);
+}
+
+.nd-tabs__tab:focus-visible {
+  outline: 2px solid var(--color-primary-border-hover);
+  outline-offset: 1px;
+}
+
+.nd-tabs__tab:disabled {
+  color: var(--color-text-disabled);
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+
+/* Active indicator */
+.nd-tabs__indicator {
+  position: absolute;
+  pointer-events: none;
+}
+
+.nd-tabs--primary .nd-tabs__indicator {
+  inset: 0;
+  z-index: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--color-background-container);
+  box-shadow: var(--shadow-xs);
+}
+
+.nd-tabs--primary.nd-tabs--vertical .nd-tabs__indicator {
+  border-radius: var(--radius-lg);
+}
+
+.nd-tabs--secondary .nd-tabs__indicator {
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary-default);
+}
+
+.nd-tabs--secondary.nd-tabs--vertical .nd-tabs__indicator {
+  left: auto;
+  right: calc(-1 * var(--spacing-xs) - 1px);
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+  height: auto;
+}
+
+.nd-tabs__separator {
+  display: inline-block;
+  width: 1px;
+  height: 14px;
+  background-color: var(--color-border-split);
+  flex-shrink: 0;
+}
+
+.nd-tabs--vertical .nd-tabs__separator {
+  width: 100%;
+  height: 1px;
+}
+
+.nd-tabs__panel {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-body-m);
+  line-height: var(--line-height-body-m);
+}
+
+.nd-tabs__panel:focus-visible {
+  outline: 2px solid var(--color-primary-border-hover);
+  outline-offset: 2px;
+  border-radius: var(--radius-md);
+}

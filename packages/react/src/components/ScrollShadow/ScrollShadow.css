@@ -1,0 +1,120 @@
+.nd-scroll-shadow {
+  --nd-scroll-shadow-size: 40px;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.nd-scroll-shadow--vertical {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.nd-scroll-shadow--horizontal {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.nd-scroll-shadow--hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.nd-scroll-shadow--hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Vertical masks */
+.nd-scroll-shadow[data-top-scroll="true"] {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 var(--nd-scroll-shadow-size),
+    #000 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 var(--nd-scroll-shadow-size),
+    #000 100%
+  );
+}
+
+.nd-scroll-shadow[data-bottom-scroll="true"] {
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 calc(100% - var(--nd-scroll-shadow-size)),
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 calc(100% - var(--nd-scroll-shadow-size)),
+    transparent 100%
+  );
+}
+
+.nd-scroll-shadow[data-top-bottom-scroll="true"] {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 var(--nd-scroll-shadow-size),
+    #000 calc(100% - var(--nd-scroll-shadow-size)),
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 var(--nd-scroll-shadow-size),
+    #000 calc(100% - var(--nd-scroll-shadow-size)),
+    transparent 100%
+  );
+}
+
+/* Horizontal masks */
+.nd-scroll-shadow[data-left-scroll="true"] {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 var(--nd-scroll-shadow-size),
+    #000 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 var(--nd-scroll-shadow-size),
+    #000 100%
+  );
+}
+
+.nd-scroll-shadow[data-right-scroll="true"] {
+  mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 calc(100% - var(--nd-scroll-shadow-size)),
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 calc(100% - var(--nd-scroll-shadow-size)),
+    transparent 100%
+  );
+}
+
+.nd-scroll-shadow[data-left-right-scroll="true"] {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 var(--nd-scroll-shadow-size),
+    #000 calc(100% - var(--nd-scroll-shadow-size)),
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 var(--nd-scroll-shadow-size),
+    #000 calc(100% - var(--nd-scroll-shadow-size)),
+    transparent 100%
+  );
+}

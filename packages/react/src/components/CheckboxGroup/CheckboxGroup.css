@@ -1,0 +1,57 @@
+.nd-checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  font-family: var(--font-family-sans);
+}
+
+.nd-checkbox-group--horizontal {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  align-items: center;
+  column-gap: var(--spacing-lg);
+  row-gap: var(--spacing-sm);
+  width: fit-content;
+  max-width: 100%;
+}
+
+.nd-checkbox-group--horizontal > [data-slot="label"],
+.nd-checkbox-group--horizontal > [data-slot="description"],
+.nd-checkbox-group--horizontal > [data-slot="field-error"] {
+  grid-column: 1 / -1;
+}
+
+.nd-description {
+  margin: var(--spacing-none);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-body-s);
+  line-height: var(--line-height-body-s);
+  color: var(--color-text-secondary);
+}
+
+.nd-field-error {
+  margin: var(--spacing-none);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-body-s);
+  line-height: var(--line-height-body-s);
+  color: var(--color-functional-danger-default);
+}
+
+.nd-field-error > svg {
+  flex-shrink: 0;
+}
+
+/* Per-checkbox Description alignment when nested inside Checkbox */
+.nd-checkbox:has(> [data-slot="description"]) {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-2xs);
+}
+
+.nd-checkbox > [data-slot="description"] {
+  padding-left: calc(18px + var(--spacing-sm));
+}

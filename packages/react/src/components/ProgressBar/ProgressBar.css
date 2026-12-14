@@ -1,0 +1,90 @@
+@keyframes nd-progress-bar-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+.nd-progress-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  row-gap: var(--spacing-xs);
+  column-gap: var(--spacing-sm);
+  width: 100%;
+  font-family: var(--font-family-sans);
+  box-sizing: border-box;
+}
+
+.nd-progress-bar__output {
+  font-family: var(--font-family-number);
+  font-size: var(--font-size-body-s);
+  line-height: var(--line-height-body-s);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  justify-self: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.nd-progress-bar__track {
+  grid-column: 1 / -1;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background-color: var(--color-fill-secondary);
+}
+
+.nd-progress-bar--sm .nd-progress-bar__track {
+  height: 4px;
+}
+
+.nd-progress-bar--md .nd-progress-bar__track {
+  height: 8px;
+}
+
+.nd-progress-bar--lg .nd-progress-bar__track {
+  height: 12px;
+}
+
+.nd-progress-bar__fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary-default);
+  transition:
+    width var(--motion-duration-base) var(--motion-easing-standard),
+    background-color var(--motion-duration-fast) var(--motion-easing-ease);
+}
+
+.nd-progress-bar__fill--indeterminate {
+  width: 35%;
+  animation: nd-progress-bar-indeterminate 1.4s var(--motion-easing-standard) infinite;
+}
+
+.nd-progress-bar--default .nd-progress-bar__fill {
+  background-color: var(--color-text-primary);
+}
+
+.nd-progress-bar--accent .nd-progress-bar__fill {
+  background-color: var(--color-primary-default);
+}
+
+.nd-progress-bar--success .nd-progress-bar__fill {
+  background-color: var(--color-functional-success-default);
+}
+
+.nd-progress-bar--warning .nd-progress-bar__fill {
+  background-color: var(--color-functional-warning-default);
+}
+
+.nd-progress-bar--danger .nd-progress-bar__fill {
+  background-color: var(--color-functional-danger-default);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nd-progress-bar__fill--indeterminate {
+    animation-duration: 2.6s;
+  }
+}

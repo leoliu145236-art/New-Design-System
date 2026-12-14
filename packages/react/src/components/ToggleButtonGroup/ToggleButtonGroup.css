@@ -1,0 +1,148 @@
+.nd-toggle-btn-group {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+}
+
+.nd-toggle-btn-group--horizontal {
+  flex-direction: row;
+}
+
+.nd-toggle-btn-group--vertical {
+  flex-direction: column;
+}
+
+.nd-toggle-btn-group--full-width {
+  display: flex;
+  width: 100%;
+}
+
+.nd-toggle-btn-group--full-width.nd-toggle-btn-group--horizontal > .nd-toggle-btn {
+  flex: 1 1 0%;
+}
+
+.nd-toggle-btn-group--full-width.nd-toggle-btn-group--vertical > .nd-toggle-btn {
+  width: 100%;
+}
+
+/* ================= Attached Mode (Default) ================= */
+.nd-toggle-btn-group:not(.nd-toggle-btn-group--detached) > .nd-toggle-btn {
+  position: relative;
+  border-radius: var(--radius-none);
+}
+
+.nd-toggle-btn-group:not(.nd-toggle-btn-group--detached) > .nd-toggle-btn:hover:not(:disabled),
+.nd-toggle-btn-group:not(.nd-toggle-btn-group--detached) > .nd-toggle-btn:focus-visible,
+.nd-toggle-btn-group:not(.nd-toggle-btn-group--detached) > .nd-toggle-btn:active:not(:disabled) {
+  z-index: 1;
+}
+
+.nd-toggle-btn-group--horizontal:not(.nd-toggle-btn-group--detached) > .nd-toggle-btn:first-of-type {
+  border-start-start-radius: var(--radius-full);
+  border-end-start-radius: var(--radius-full);
+}
+
+.nd-toggle-btn-group--horizontal:not(.nd-toggle-btn-group--detached) > .nd-toggle-btn:last-of-type {
+  border-start-end-radius: var(--radius-full);
+  border-end-end-radius: var(--radius-full);
+}
+
+.nd-toggle-btn-group--horizontal:not(.nd-toggle-btn-group--detached) > .nd-toggle-btn:only-of-type {
+  border-radius: var(--radius-full);
+}
+
+.nd-toggle-btn-group--vertical:not(.nd-toggle-btn-group--detached) > .nd-toggle-btn:first-of-type {
+  border-start-start-radius: var(--radius-full);
+  border-start-end-radius: var(--radius-full);
+}
+
+.nd-toggle-btn-group--vertical:not(.nd-toggle-btn-group--detached) > .nd-toggle-btn:last-of-type {
+  border-end-start-radius: var(--radius-full);
+  border-end-end-radius: var(--radius-full);
+}
+
+.nd-toggle-btn-group--vertical:not(.nd-toggle-btn-group--detached) > .nd-toggle-btn:only-of-type {
+  border-radius: var(--radius-full);
+}
+
+/* ================= Detached Mode (isDetached) ================= */
+.nd-toggle-btn-group--detached {
+  gap: var(--spacing-xs);
+}
+
+.nd-toggle-btn-group--detached > .nd-toggle-btn {
+  border-radius: var(--radius-full);
+}
+
+/* ================= Compound Sub-component: ToggleButtonGroup.Separator ================= */
+/* Placement 1: Inside ToggleButton */
+.nd-toggle-btn > .nd-toggle-btn-group__separator {
+  position: absolute;
+  pointer-events: none;
+  background-color: var(--color-fill-default);
+  transition: opacity var(--motion-duration-fast) var(--motion-easing-ease);
+}
+
+.nd-toggle-btn-group--horizontal > .nd-toggle-btn > .nd-toggle-btn-group__separator {
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 50%;
+}
+
+.nd-toggle-btn-group--vertical > .nd-toggle-btn > .nd-toggle-btn-group__separator {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 1px;
+  width: 65%;
+}
+
+.nd-toggle-btn[data-selected="true"] > .nd-toggle-btn-group__separator {
+  background-color: var(--color-primary-border-default);
+}
+
+/* Placement 2: Direct sibling between ToggleButton items */
+.nd-toggle-btn-group--horizontal > .nd-toggle-btn-group__separator {
+  position: relative;
+  width: 1px;
+  align-self: stretch;
+  flex-shrink: 0;
+  background-color: var(--color-fill-secondary);
+}
+
+.nd-toggle-btn-group--horizontal > .nd-toggle-btn-group__separator::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 50%;
+  background-color: var(--color-fill-default);
+}
+
+.nd-toggle-btn-group--vertical > .nd-toggle-btn-group__separator {
+  position: relative;
+  height: 1px;
+  align-self: stretch;
+  flex-shrink: 0;
+  background-color: var(--color-fill-secondary);
+}
+
+.nd-toggle-btn-group--vertical > .nd-toggle-btn-group__separator::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 1px;
+  width: 65%;
+  background-color: var(--color-fill-default);
+}
+
+.nd-toggle-btn-group--detached > .nd-toggle-btn-group__separator {
+  background-color: transparent;
+}

@@ -1,0 +1,85 @@
+@keyframes nd-progress-circle-spin {
+  from {
+    transform: rotate(-90deg);
+  }
+  to {
+    transform: rotate(270deg);
+  }
+}
+
+.nd-progress-circle {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  font-family: var(--font-family-sans);
+  box-sizing: border-box;
+}
+
+.nd-progress-circle__track {
+  display: block;
+  transform: rotate(-90deg);
+  flex-shrink: 0;
+}
+
+.nd-progress-circle--sm .nd-progress-circle__track {
+  width: 24px;
+  height: 24px;
+}
+
+.nd-progress-circle--md .nd-progress-circle__track {
+  width: 36px;
+  height: 36px;
+}
+
+.nd-progress-circle--lg .nd-progress-circle__track {
+  width: 48px;
+  height: 48px;
+}
+
+.nd-progress-circle--xl .nd-progress-circle__track {
+  width: 64px;
+  height: 64px;
+}
+
+.nd-progress-circle__track--indeterminate {
+  animation: nd-progress-circle-spin 900ms var(--motion-easing-linear) infinite;
+}
+
+.nd-progress-circle__track-circle {
+  stroke: var(--color-fill-secondary);
+}
+
+.nd-progress-circle__fill-circle {
+  stroke: var(--color-primary-default);
+  transition:
+    stroke-dashoffset var(--motion-duration-base) var(--motion-easing-standard),
+    stroke var(--motion-duration-fast) var(--motion-easing-ease);
+}
+
+.nd-progress-circle--default .nd-progress-circle__fill-circle {
+  stroke: var(--color-text-primary);
+}
+
+.nd-progress-circle--accent .nd-progress-circle__fill-circle {
+  stroke: var(--color-primary-default);
+}
+
+.nd-progress-circle--success .nd-progress-circle__fill-circle {
+  stroke: var(--color-functional-success-default);
+}
+
+.nd-progress-circle--warning .nd-progress-circle__fill-circle {
+  stroke: var(--color-functional-warning-default);
+}
+
+.nd-progress-circle--danger .nd-progress-circle__fill-circle {
+  stroke: var(--color-functional-danger-default);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nd-progress-circle__track--indeterminate {
+    animation-duration: 2s;
+  }
+}

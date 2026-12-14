@@ -1,0 +1,155 @@
+.nd-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  font-family: var(--font-family-sans);
+}
+
+.nd-radio-group--horizontal {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  align-items: center;
+  column-gap: var(--spacing-lg);
+  row-gap: var(--spacing-sm);
+  width: fit-content;
+  max-width: 100%;
+}
+
+.nd-radio-group--horizontal > [data-slot="label"],
+.nd-radio-group--horizontal > [data-slot="description"],
+.nd-radio-group--horizontal > [data-slot="field-error"] {
+  grid-column: 1 / -1;
+}
+
+.nd-radio {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-body-m);
+  line-height: var(--line-height-body-m);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.nd-radio--disabled {
+  cursor: not-allowed;
+  opacity: var(--opacity-disabled);
+}
+
+.nd-radio--readonly {
+  cursor: default;
+}
+
+.nd-radio__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.nd-radio__content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.nd-radio__control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-default);
+  background-color: var(--color-background-container);
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-ease),
+    border-color var(--motion-duration-fast) var(--motion-easing-ease),
+    box-shadow var(--motion-duration-fast) var(--motion-easing-ease);
+}
+
+.nd-radio__indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.nd-radio__dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-border-inverse);
+}
+
+/* Focus ring */
+.nd-radio__input:focus-visible ~ * .nd-radio__control,
+.nd-radio__input:focus-visible + .nd-radio__control {
+  outline: 2px solid var(--color-primary-border-hover);
+  outline-offset: 2px;
+}
+
+/* ================= Variant: Primary ================= */
+.nd-radio--primary:not(.nd-radio--disabled):not(.nd-radio--readonly):not(.nd-radio--invalid):hover
+  .nd-radio__control {
+  border-color: var(--color-primary-default);
+}
+
+.nd-radio--primary .nd-radio__control[data-selected="true"] {
+  background-color: var(--color-primary-default);
+  border-color: var(--color-primary-default);
+}
+
+.nd-radio--primary:not(.nd-radio--disabled):not(.nd-radio--readonly):not(.nd-radio--invalid):hover
+  .nd-radio__control[data-selected="true"] {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+/* ================= Invalid State ================= */
+.nd-radio--invalid .nd-radio__control {
+  border-color: var(--color-functional-danger-default);
+}
+
+.nd-radio--invalid:not(.nd-radio--disabled):not(.nd-radio--readonly):hover
+  .nd-radio__control {
+  border-color: var(--color-functional-danger-hover);
+}
+
+.nd-radio--invalid .nd-radio__control[data-selected="true"] {
+  background-color: var(--color-functional-danger-default);
+  border-color: var(--color-functional-danger-default);
+}
+
+.nd-radio--invalid .nd-radio__dot {
+  background-color: var(--color-border-inverse);
+}
+
+.nd-radio--invalid .nd-radio__input:focus-visible ~ * .nd-radio__control,
+.nd-radio--invalid .nd-radio__input:focus-visible + .nd-radio__control {
+  outline-color: var(--color-functional-danger-border-hover);
+}
+
+/* Per-radio Description alignment */
+.nd-radio:has(> [data-slot="description"]) {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-2xs);
+}
+
+.nd-radio > [data-slot="description"] {
+  padding-left: calc(16px + var(--spacing-sm));
+}

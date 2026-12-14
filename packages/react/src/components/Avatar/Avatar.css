@@ -1,0 +1,117 @@
+.nd-avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  font-family: var(--font-family-sans);
+  font-weight: var(--font-weight-medium);
+  user-select: none;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+/* Sizes */
+.nd-avatar--sm {
+  width: 32px;
+  height: 32px;
+  font-size: var(--font-size-body-s);
+  line-height: 1;
+}
+
+.nd-avatar--md {
+  width: 40px;
+  height: 40px;
+  font-size: var(--font-size-body-m);
+  line-height: 1;
+}
+
+.nd-avatar--lg {
+  width: 48px;
+  height: 48px;
+  font-size: var(--font-size-body-l);
+  line-height: 1;
+}
+
+/* Default (solid) variant */
+.nd-avatar--default.nd-avatar--default {
+  background-color: var(--color-fill-secondary);
+  color: var(--color-text-primary);
+}
+
+.nd-avatar--default.nd-avatar--accent {
+  background-color: var(--color-primary-default);
+  color: var(--color-border-inverse);
+}
+
+.nd-avatar--default.nd-avatar--success {
+  background-color: var(--color-functional-success-default);
+  color: var(--color-border-inverse);
+}
+
+.nd-avatar--default.nd-avatar--warning {
+  background-color: var(--color-functional-warning-default);
+  color: var(--color-border-inverse);
+}
+
+.nd-avatar--default.nd-avatar--danger {
+  background-color: var(--color-functional-danger-default);
+  color: var(--color-border-inverse);
+}
+
+/* Soft variant */
+.nd-avatar--soft.nd-avatar--default {
+  background-color: var(--color-fill-tertiary);
+  color: var(--color-text-secondary);
+}
+
+.nd-avatar--soft.nd-avatar--accent {
+  background-color: var(--color-primary-bg-default);
+  color: var(--color-primary-default);
+}
+
+.nd-avatar--soft.nd-avatar--success {
+  background-color: var(--color-functional-success-bg-default);
+  color: var(--color-functional-success-active);
+}
+
+.nd-avatar--soft.nd-avatar--warning {
+  background-color: var(--color-functional-warning-bg-default);
+  color: var(--color-functional-warning-active);
+}
+
+.nd-avatar--soft.nd-avatar--danger {
+  background-color: var(--color-functional-danger-bg-default);
+  color: var(--color-functional-danger-default);
+}
+
+.nd-avatar__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--motion-duration-fast) var(--motion-easing-ease);
+}
+
+.nd-avatar__image--loaded {
+  opacity: 1;
+}
+
+.nd-avatar__fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  letter-spacing: 0.02em;
+}
+
+.nd-avatar__default-icon {
+  width: 55%;
+  height: 55%;
+  display: block;
+}

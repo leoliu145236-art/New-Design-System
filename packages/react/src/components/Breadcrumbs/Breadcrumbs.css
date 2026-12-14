@@ -1,0 +1,162 @@
+.nd-breadcrumbs {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+}
+
+.nd-breadcrumbs--solid {
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-fill-quaternary);
+}
+
+.nd-breadcrumbs--bordered {
+  padding: var(--spacing-xs) var(--spacing-md);
+  border: 1px solid var(--color-border-secondary);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-background-container);
+}
+
+.nd-breadcrumbs__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.nd-breadcrumbs__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  min-width: 0;
+}
+
+.nd-breadcrumbs__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2xs);
+  padding: 2px 4px;
+  margin: -2px -4px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-sans);
+  font-weight: var(--font-weight-regular);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--motion-duration-fast) var(--motion-easing-ease),
+    background-color var(--motion-duration-fast) var(--motion-easing-ease);
+}
+
+.nd-breadcrumbs--sm .nd-breadcrumbs__link,
+.nd-breadcrumbs--sm .nd-breadcrumbs__separator {
+  font-size: var(--font-size-body-s);
+  line-height: var(--line-height-body-s);
+}
+
+.nd-breadcrumbs--md .nd-breadcrumbs__link,
+.nd-breadcrumbs--md .nd-breadcrumbs__separator {
+  font-size: var(--font-size-body-m);
+  line-height: var(--line-height-body-m);
+}
+
+.nd-breadcrumbs--lg .nd-breadcrumbs__link,
+.nd-breadcrumbs--lg .nd-breadcrumbs__separator {
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.nd-breadcrumbs__link:hover:not(.nd-breadcrumbs__link--current):not([data-disabled="true"]) {
+  color: var(--color-text-primary);
+}
+
+.nd-breadcrumbs--underline-hover
+  .nd-breadcrumbs__link:hover:not(.nd-breadcrumbs__link--current):not([data-disabled="true"]) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.nd-breadcrumbs--underline-always
+  .nd-breadcrumbs__link:not(.nd-breadcrumbs__link--current):not([data-disabled="true"]) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.nd-breadcrumbs__link:focus-visible {
+  outline: 2px solid var(--color-primary-border-hover);
+  outline-offset: 1px;
+}
+
+.nd-breadcrumbs__link--current {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+  cursor: default;
+}
+
+.nd-breadcrumbs__link[data-disabled="true"] {
+  color: var(--color-text-disabled);
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.nd-breadcrumbs__slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nd-breadcrumbs__separator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-tertiary);
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.nd-breadcrumbs__item:last-child .nd-breadcrumbs__separator {
+  display: none;
+}
+
+.nd-breadcrumbs__ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  min-width: 24px;
+  padding: 0 4px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-tertiary);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-body-m);
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-ease),
+    color var(--motion-duration-fast) var(--motion-easing-ease);
+}
+
+.nd-breadcrumbs__ellipsis:hover:not(:disabled) {
+  background-color: var(--color-fill-tertiary);
+  color: var(--color-text-primary);
+}
+
+.nd-breadcrumbs__ellipsis:focus-visible {
+  outline: 2px solid var(--color-primary-border-hover);
+  outline-offset: 1px;
+}
+
+.nd-breadcrumbs__ellipsis:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}

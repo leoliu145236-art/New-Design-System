@@ -1,0 +1,151 @@
+.nd-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  font-family: var(--font-family-sans);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  box-sizing: border-box;
+  line-height: 1;
+}
+
+.nd-chip__label {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Sizes */
+.nd-chip--sm {
+  height: 22px;
+  padding: 0 8px;
+  font-size: var(--font-size-body-xs);
+}
+
+.nd-chip--md {
+  height: 26px;
+  padding: 0 10px;
+  font-size: var(--font-size-body-s);
+}
+
+.nd-chip--lg {
+  height: 30px;
+  padding: 0 12px;
+  font-size: var(--font-size-body-m);
+}
+
+/* Variant: primary (solid) */
+.nd-chip--primary.nd-chip--default {
+  background-color: var(--color-text-primary);
+  color: var(--color-border-inverse);
+}
+
+.nd-chip--primary.nd-chip--accent {
+  background-color: var(--color-primary-default);
+  color: var(--color-border-inverse);
+}
+
+.nd-chip--primary.nd-chip--success {
+  background-color: var(--color-functional-success-default);
+  color: var(--color-border-inverse);
+}
+
+.nd-chip--primary.nd-chip--warning {
+  background-color: var(--color-functional-warning-default);
+  color: var(--color-border-inverse);
+}
+
+.nd-chip--primary.nd-chip--danger {
+  background-color: var(--color-functional-danger-default);
+  color: var(--color-border-inverse);
+}
+
+/* Variant: secondary (bordered surface) */
+.nd-chip--secondary.nd-chip--default {
+  background-color: var(--color-background-container);
+  border-color: var(--color-border-default);
+  color: var(--color-text-primary);
+}
+
+.nd-chip--secondary.nd-chip--accent {
+  background-color: var(--color-background-container);
+  border-color: var(--color-primary-border-default);
+  color: var(--color-primary-default);
+}
+
+.nd-chip--secondary.nd-chip--success {
+  background-color: var(--color-background-container);
+  border-color: var(--color-functional-success-border-default);
+  color: var(--color-functional-success-active);
+}
+
+.nd-chip--secondary.nd-chip--warning {
+  background-color: var(--color-background-container);
+  border-color: var(--color-functional-warning-border-default);
+  color: var(--color-functional-warning-active);
+}
+
+.nd-chip--secondary.nd-chip--danger {
+  background-color: var(--color-background-container);
+  border-color: var(--color-functional-danger-border-default);
+  color: var(--color-functional-danger-default);
+}
+
+/* Variant: tertiary (subtle fill, no border) */
+.nd-chip--tertiary.nd-chip--default {
+  background-color: var(--color-fill-tertiary);
+  color: var(--color-text-secondary);
+}
+
+.nd-chip--tertiary.nd-chip--accent {
+  background-color: var(--color-primary-bg-default);
+  color: var(--color-primary-default);
+}
+
+.nd-chip--tertiary.nd-chip--success {
+  background-color: var(--color-functional-success-bg-default);
+  color: var(--color-functional-success-active);
+}
+
+.nd-chip--tertiary.nd-chip--warning {
+  background-color: var(--color-functional-warning-bg-default);
+  color: var(--color-functional-warning-active);
+}
+
+.nd-chip--tertiary.nd-chip--danger {
+  background-color: var(--color-functional-danger-bg-default);
+  color: var(--color-functional-danger-default);
+}
+
+/* Variant: soft (tinted bg + matching border) */
+.nd-chip--soft.nd-chip--default {
+  background-color: var(--color-fill-secondary);
+  border-color: var(--color-border-secondary);
+  color: var(--color-text-primary);
+}
+
+.nd-chip--soft.nd-chip--accent {
+  background-color: var(--color-primary-bg-default);
+  border-color: var(--color-primary-border-default);
+  color: var(--color-primary-default);
+}
+
+.nd-chip--soft.nd-chip--success {
+  background-color: var(--color-functional-success-bg-default);
+  border-color: var(--color-functional-success-border-default);
+  color: var(--color-functional-success-active);
+}
+
+.nd-chip--soft.nd-chip--warning {
+  background-color: var(--color-functional-warning-bg-default);
+  border-color: var(--color-functional-warning-border-default);
+  color: var(--color-functional-warning-active);
+}
+
+.nd-chip--soft.nd-chip--danger {
+  background-color: var(--color-functional-danger-bg-default);
+  border-color: var(--color-functional-danger-border-default);
+  color: var(--color-functional-danger-default);
+}

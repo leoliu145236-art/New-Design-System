@@ -1,0 +1,134 @@
+.nd-input-otp {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  user-select: none;
+}
+
+.nd-input-otp--disabled {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+
+.nd-input-otp__native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  z-index: 1;
+  cursor: text;
+}
+
+.nd-input-otp--disabled .nd-input-otp__native {
+  cursor: not-allowed;
+}
+
+.nd-input-otp__group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.nd-input-otp__slot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-family-number);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-ease),
+    border-color var(--motion-duration-fast) var(--motion-easing-ease),
+    box-shadow var(--motion-duration-fast) var(--motion-easing-ease);
+}
+
+/* ================= Sizes ================= */
+.nd-input-otp__slot--sm {
+  width: var(--control-height-sm);
+  height: var(--control-height-sm);
+  font-size: var(--font-size-body-s);
+  line-height: var(--line-height-body-s);
+}
+
+.nd-input-otp__slot--md {
+  width: var(--control-height-md);
+  height: var(--control-height-md);
+  font-size: var(--font-size-body-m);
+  line-height: var(--line-height-body-m);
+}
+
+.nd-input-otp__slot--lg {
+  width: var(--control-height-lg);
+  height: var(--control-height-lg);
+  font-size: var(--font-size-body-l);
+  line-height: var(--line-height-body-l);
+}
+
+/* ================= Variant: Primary ================= */
+.nd-input-otp__slot--primary {
+  background-color: var(--color-background-container);
+  border-color: var(--color-border-default);
+}
+
+/* ================= Active / Focus State ================= */
+.nd-input-otp__slot--active {
+  z-index: 2;
+  border-color: var(--color-primary-default);
+  box-shadow: var(--shadow-focus-ring);
+}
+
+/* ================= Invalid & ReadOnly States ================= */
+.nd-input-otp__slot--invalid {
+  border-color: var(--color-functional-danger-default);
+}
+
+.nd-input-otp__slot--invalid.nd-input-otp__slot--active {
+  border-color: var(--color-functional-danger-default);
+  box-shadow: var(--shadow-focus-ring-danger);
+}
+
+.nd-input-otp__slot--readonly {
+  background-color: var(--color-background-canvas);
+}
+
+/* ================= Caret & Separator ================= */
+.nd-input-otp__caret {
+  width: 1.5px;
+  height: 16px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary-default);
+  animation: nd-input-otp-blink 1s step-end infinite;
+}
+
+@keyframes nd-input-otp-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.nd-input-otp__separator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-tertiary);
+}
+
+.nd-input-otp__separator-dash {
+  display: inline-block;
+  width: var(--spacing-sm);
+  height: 2px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-border-default);
+}

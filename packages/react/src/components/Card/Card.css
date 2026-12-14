@@ -2,16 +2,61 @@
   background-color: var(--color-background-container);
   border: 1px solid var(--color-border-secondary);
   border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
   padding: var(--spacing-lg);
   color: var(--color-text-primary);
+  font-family: var(--font-family-sans);
+  box-sizing: border-box;
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-ease),
+    border-color var(--motion-duration-fast) var(--motion-easing-ease),
+    box-shadow var(--motion-duration-fast) var(--motion-easing-ease);
 }
 
+.nd-card--compound {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.nd-card--default {
+  background-color: var(--color-background-container);
+  border-color: var(--color-border-secondary);
+  box-shadow: var(--shadow-sm);
+}
+
+.nd-card--secondary {
+  background-color: var(--color-background-canvas);
+  border-color: var(--color-border-secondary);
+  box-shadow: none;
+}
+
+.nd-card--tertiary {
+  background-color: var(--color-background-layout);
+  border-color: var(--color-border-default);
+  box-shadow: none;
+}
+
+.nd-card--transparent {
+  background-color: transparent;
+  border-color: var(--color-border-secondary);
+  box-shadow: none;
+}
+
+/* Shorthand header (title / extra props) */
 .nd-card__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--spacing-md);
   margin-bottom: var(--spacing-md);
+}
+
+/* Compound header (Card.Header) */
+.nd-card__compound-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2xs);
 }
 
 .nd-card__title {
@@ -22,8 +67,26 @@
   color: var(--color-text-primary);
 }
 
-.nd-card__body {
+.nd-card__description {
+  margin: 0;
+  font-size: var(--font-size-body-s);
+  line-height: var(--line-height-body-s);
+  color: var(--color-text-secondary);
+}
+
+.nd-card__body,
+.nd-card__content {
   font-size: var(--font-size-body-m);
   line-height: var(--line-height-body-m);
   color: var(--color-text-secondary);
+}
+
+.nd-card__content {
+  flex: 1 1 auto;
+}
+
+.nd-card__footer {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
 }

@@ -1,0 +1,28 @@
+.nd-separator {
+  flex-shrink: 0;
+  border: 0;
+  background-color: var(--color-border-default);
+}
+
+.nd-separator--horizontal {
+  width: 100%;
+  height: 1px;
+}
+
+.nd-separator--vertical {
+  width: 1px;
+  align-self: stretch;
+  min-height: 1em;
+}
+
+.nd-separator--default {
+  background-color: var(--color-border-default);
+}
+
+.nd-separator--secondary {
+  background-color: var(--color-border-secondary);
+}
+
+.nd-separator--tertiary {
+  background-color: var(--color-border-split);
+}

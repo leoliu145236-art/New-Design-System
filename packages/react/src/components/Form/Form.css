@@ -1,0 +1,7 @@
+.nd-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  font-family: var(--font-family-sans);
+  min-width: 0;
+}

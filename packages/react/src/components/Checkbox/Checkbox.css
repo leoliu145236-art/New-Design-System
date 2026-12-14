@@ -1,0 +1,130 @@
+.nd-checkbox {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-body-m);
+  line-height: var(--line-height-body-m);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.nd-checkbox--disabled {
+  cursor: not-allowed;
+  opacity: var(--opacity-disabled);
+}
+
+.nd-checkbox--readonly {
+  cursor: default;
+}
+
+.nd-checkbox__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.nd-checkbox__content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.nd-checkbox__control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-border-default);
+  background-color: var(--color-background-container);
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-ease),
+    border-color var(--motion-duration-fast) var(--motion-easing-ease),
+    color var(--motion-duration-fast) var(--motion-easing-ease);
+}
+
+.nd-checkbox__indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  color: var(--color-border-inverse);
+}
+
+.nd-checkbox__indicator > svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+/* Focus ring when keyboard navigating native input */
+.nd-checkbox__input:focus-visible ~ * .nd-checkbox__control,
+.nd-checkbox__input:focus-visible + .nd-checkbox__control {
+  outline: 2px solid var(--color-primary-border-hover);
+  outline-offset: 2px;
+}
+
+/* ================= Variant: Primary ================= */
+.nd-checkbox--primary:not(.nd-checkbox--disabled):not(.nd-checkbox--readonly):not(.nd-checkbox--invalid):hover
+  .nd-checkbox__control {
+  border-color: var(--color-primary-border-hover);
+}
+
+.nd-checkbox--primary .nd-checkbox__control[data-selected="true"],
+.nd-checkbox--primary .nd-checkbox__control[data-indeterminate="true"] {
+  background-color: var(--color-primary-default);
+  border-color: var(--color-primary-default);
+}
+
+.nd-checkbox--primary:not(.nd-checkbox--disabled):not(.nd-checkbox--readonly):not(.nd-checkbox--invalid):hover
+  .nd-checkbox__control[data-selected="true"],
+.nd-checkbox--primary:not(.nd-checkbox--disabled):not(.nd-checkbox--readonly):not(.nd-checkbox--invalid):hover
+  .nd-checkbox__control[data-indeterminate="true"] {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+/* ================= Invalid State ================= */
+.nd-checkbox--invalid .nd-checkbox__control {
+  border-color: var(--color-functional-danger-default);
+}
+
+.nd-checkbox--invalid:not(.nd-checkbox--disabled):not(.nd-checkbox--readonly):hover
+  .nd-checkbox__control {
+  border-color: var(--color-functional-danger-hover);
+}
+
+.nd-checkbox--invalid .nd-checkbox__control[data-selected="true"],
+.nd-checkbox--invalid .nd-checkbox__control[data-indeterminate="true"] {
+  background-color: var(--color-functional-danger-default);
+  border-color: var(--color-functional-danger-default);
+}
+
+.nd-checkbox--invalid:not(.nd-checkbox--disabled):not(.nd-checkbox--readonly):hover
+  .nd-checkbox__control[data-selected="true"],
+.nd-checkbox--invalid:not(.nd-checkbox--disabled):not(.nd-checkbox--readonly):hover
+  .nd-checkbox__control[data-indeterminate="true"] {
+  background-color: var(--color-functional-danger-hover);
+  border-color: var(--color-functional-danger-hover);
+}
+
+.nd-checkbox--invalid .nd-checkbox__indicator {
+  color: var(--color-border-inverse);
+}
+
+.nd-checkbox--invalid .nd-checkbox__input:focus-visible ~ * .nd-checkbox__control,
+.nd-checkbox--invalid .nd-checkbox__input:focus-visible + .nd-checkbox__control {
+  outline-color: var(--color-functional-danger-border-hover);
+}

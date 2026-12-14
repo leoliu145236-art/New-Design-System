@@ -1,0 +1,61 @@
+@keyframes nd-skeleton-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes nd-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: var(--opacity-disabled);
+  }
+}
+
+.nd-skeleton {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background-color: var(--color-fill-secondary);
+  box-sizing: border-box;
+}
+
+.nd-skeleton--shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  animation: nd-skeleton-shimmer 1.5s var(--motion-easing-ease) infinite;
+}
+
+.nd-skeleton--pulse {
+  animation: nd-skeleton-pulse 1.5s var(--motion-easing-ease) infinite;
+}
+
+.nd-skeleton--none::after {
+  display: none;
+}
+
+.nd-skeleton__content {
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nd-skeleton--shimmer::after,
+  .nd-skeleton--pulse {
+    animation: none;
+  }
+}

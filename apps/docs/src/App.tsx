@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { ComponentDevPanel } from "./components/ComponentDevPanel";
+import { GlobalSearch, type GlobalSearchComponentEntry } from "./components/GlobalSearch";
 import {
   PatternFullPageView,
   PatternsShowcase,
@@ -19980,6 +19982,18 @@ export function App() {
     );
   }
 
+  const searchableComponents = useMemo<GlobalSearchComponentEntry[]>(
+    () =>
+      COMPONENT_MENU_GROUPS.flatMap((group) =>
+        group.items.map((item) => ({
+          id: item.id,
+          label: item.label,
+          category: group.label,
+        })),
+      ),
+    [],
+  );
+
   const sidebarTitle = topSection === "foundation" ? "设计基础" : "组件列表";
   const activeSidebarId = topSection === "foundation" ? foundationItem : componentItem;
 
@@ -20028,19 +20042,23 @@ export function App() {
           </div>
 
           <div className="docs-topbar__right">
-            <label className="docs-search">
-              <span className="docs-search__icon">
-                <Search size={14} aria-hidden="true" />
-              </span>
-              <input
-                type="search"
-                className="docs-search__input"
-                placeholder="搜索 Token..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                aria-label="搜索 Token"
-              />
-            </label>
+            <GlobalSearch
+              query={searchQuery}
+              onQueryChange={setSearchQuery}
+              components={searchableComponents}
+              onSelectComponent={(id) => {
+                setTopSection("components");
+                setComponentItem(id as ComponentItem);
+              }}
+              onSelectFoundation={(id, tokenQuery) => {
+                setTopSection("foundation");
+                setFoundationItem(id);
+                if (tokenQuery) {
+                  setSearchQuery(tokenQuery);
+                }
+              }}
+              onOpenPattern={openTemplatePreview}
+            />
             <span className="docs-pill-badge">React 19</span>
           </div>
         </header>
@@ -20116,7 +20134,10 @@ export function App() {
               onOpenTemplate={openTemplatePreview}
             />
           ) : (
-            <ComponentsView activeItem={componentItem} />
+            <>
+              <ComponentsView activeItem={componentItem} />
+              <ComponentDevPanel componentId={componentItem} />
+            </>
           )}
         </main>
       </div>

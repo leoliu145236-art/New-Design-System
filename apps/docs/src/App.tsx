@@ -19925,6 +19925,8 @@ const VALID_PATTERN_IDS: ReadonlyArray<PatternTemplateId> = [
   "form",
   "detail",
   "settings",
+  "ai-cluster",
+  "iot-recharge",
 ];
 
 function readTemplateFromHash(): PatternTemplateId | null {

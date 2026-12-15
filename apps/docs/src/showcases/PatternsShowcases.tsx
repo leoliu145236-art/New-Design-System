@@ -1,4 +1,6 @@
 import { useMemo, useState } from "react";
+import { AiClusterPage } from "./AiClusterPage";
+import { IotRechargePage } from "./IotRechargePage";
 import {
   AppShell,
   DashboardPage,
@@ -52,6 +54,7 @@ import {
   Bell,
   Check,
   Copy,
+  Cpu,
   DollarSign,
   Download,
   ExternalLink,
@@ -69,9 +72,10 @@ import {
   ShieldCheck,
   Trash2,
   Users,
+  Wifi,
 } from "lucide-react";
 
-export type PatternTemplateId = "dashboard" | "list" | "form" | "detail" | "settings";
+export type PatternTemplateId = "dashboard" | "list" | "form" | "detail" | "settings" | "ai-cluster" | "iot-recharge";
 
 interface ServiceItem {
   id: string;
@@ -3134,9 +3138,25 @@ const PATTERN_CATALOG: ReadonlyArray<PatternCatalogItem> = [
     id: "settings",
     name: "工作空间设置中心",
     code: "SettingsPage",
-    desc: "2:6 左侧分区导航与右侧配置区，支持资源配额可视化与标准 SettingsPage.Row 配置项行。",
-    tags: ["SettingsRow", "Switch", "ProgressBar", "Meter"],
+    desc: "水平 Tabs 分区与全宽 8 列配置区，支持资源配额可视化、令牌管理与标准 SettingsPage.Row 配置项行。",
+    tags: ["Tabs", "SettingsRow", "Switch", "Meter"],
     Icon: Settings,
+  },
+  {
+    id: "ai-cluster",
+    name: "AI 算力集群监控与配额",
+    code: "AI Acceptance",
+    desc: "基于新版 SKILL.md 与 AGENTS.md 实测生成的真实业务页：集群切换、GPU 节点监控、团队配额水位、抽屉遥测与扩容审批。",
+    tags: ["DashboardPage", "Drawer", "Modal", "AlertDialog"],
+    Icon: Cpu,
+  },
+  {
+    id: "iot-recharge",
+    name: "物联网流量充值",
+    code: "IoT Business",
+    desc: "冷热通云平台真实业务原型改造：设备流量查询、包年套餐订购、模拟支付/生效状态机、套餐段记录与演示场景控制台。",
+    tags: ["PageHeader", "Tabs", "Modal", "Disclosure"],
+    Icon: Wifi,
   },
 ];
 
@@ -3487,6 +3507,10 @@ export function PatternFullPageView({
         return <DetailPageDemo />;
       case "settings":
         return <SettingsPageDemo />;
+      case "ai-cluster":
+        return <AiClusterPage />;
+      case "iot-recharge":
+        return <IotRechargePage />;
       case "dashboard":
       default:
         return <DashboardPageDemo />;

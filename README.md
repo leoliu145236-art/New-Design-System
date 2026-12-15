@@ -1,6 +1,18 @@
 # Next Design System
 
-企业级 Web 产品设计基础、React 组件库、标准页面模板与 Antigravity AI 工程规范一体化 Monorepo（当前里程碑：`v0.3.0`）。
+企业级 Web 产品设计基础、React 组件库、标准页面模板与 Antigravity AI 工程规范一体化 Monorepo（当前里程碑：`v0.4.0`）。
+
+---
+
+## 界面预览
+
+| 设计基础 · 色彩与语义 Token | 组件 Playground · 全局搜索（`Ctrl+K`） |
+| :---: | :---: |
+| ![设计基础色彩规范](docs/images/01-foundation-tokens.png) | ![组件交互与全局搜索](docs/images/02-component-playground.png) |
+
+| 运营总览工作台（1440px 8 列栅格） | 真实业务落地 · 物联网流量充值 |
+| :---: | :---: |
+| ![运营总览工作台](docs/images/03-dashboard-template.png) | ![物联网流量充值](docs/images/04-iot-recharge-business.png) |
 
 ---
 
@@ -38,9 +50,10 @@
 - **`SettingsPage`**：工作空间设置中心（水平 `Tabs` 分区 + 表单/配额/令牌/成员管理）
 
 ### 4. 交互文档站（`@next-design/docs`）
-- 设计基础 Token 实时展示
-- 全部组件 Interactive Playground
-- 5 套企业标准页面模板全屏可交互预览
+- 顶栏全局搜索（`Ctrl+K`），支持同时检索 Design Tokens、65+ 组件与页面模板并一键跳转
+- 设计基础 Token 实时展示与全部组件 Interactive Playground
+- 全组件内置 **JSX 代码示例一键复制** 与 **Props API 速查表**
+- 5 套企业标准页面模板与 2 套真实业务实测页全屏可交互预览
 
 ### 5. Antigravity AI 工程规范
 - `AGENTS.md` / `rules/AGENTS.md`：严格组件复用、Token 语义与“未明确先询问”开发纪律

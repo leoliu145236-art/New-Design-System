@@ -19972,16 +19972,6 @@ export function App() {
     }
   };
 
-  if (previewTemplate) {
-    return (
-      <PatternFullPageView
-        templateId={previewTemplate}
-        onSelectTemplate={openTemplatePreview}
-        onBack={closeTemplatePreview}
-      />
-    );
-  }
-
   const searchableComponents = useMemo<GlobalSearchComponentEntry[]>(
     () =>
       COMPONENT_MENU_GROUPS.flatMap((group) =>
@@ -19993,6 +19983,16 @@ export function App() {
       ),
     [],
   );
+
+  if (previewTemplate) {
+    return (
+      <PatternFullPageView
+        templateId={previewTemplate}
+        onSelectTemplate={openTemplatePreview}
+        onBack={closeTemplatePreview}
+      />
+    );
+  }
 
   const sidebarTitle = topSection === "foundation" ? "设计基础" : "组件列表";
   const activeSidebarId = topSection === "foundation" ? foundationItem : componentItem;

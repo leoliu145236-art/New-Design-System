@@ -16,6 +16,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "../../utils/cn";
+import { lockBodyScroll } from "../../utils/scrollLock";
 import {
   SheetContext,
   useSheetContext,
@@ -434,8 +435,7 @@ function SheetRoot({
   useEffect(() => {
     if (!currentOpen) return;
 
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const unlockScroll = lockBodyScroll();
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape" && !isKeyboardDismissDisabled) {
@@ -445,7 +445,7 @@ function SheetRoot({
 
     document.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
+      unlockScroll();
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [close, currentOpen, isKeyboardDismissDisabled]);

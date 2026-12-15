@@ -15,7 +15,7 @@
 
 .nd-fieldset__legend {
   padding: var(--spacing-none);
-  margin: var(--spacing-none);
+  margin: var(--spacing-none) var(--spacing-none) var(--spacing-md) var(--spacing-none);
   font-size: var(--font-size-heading-h5);
   line-height: var(--line-height-heading-h5);
   font-weight: var(--font-weight-bold);

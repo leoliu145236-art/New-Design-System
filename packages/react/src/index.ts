@@ -76,6 +76,7 @@ export {
   Input,
   TextField,
   type InputProps,
+  type InputSize,
   type InputVariant,
   type TextFieldProps,
 } from "./components/Input/Input";
@@ -145,6 +146,7 @@ export {
   type SearchFieldIconProps,
   type SearchFieldInputProps,
   type SearchFieldProps,
+  type SearchFieldSize,
   type SearchFieldVariant,
 } from "./components/SearchField/SearchField";
 export {

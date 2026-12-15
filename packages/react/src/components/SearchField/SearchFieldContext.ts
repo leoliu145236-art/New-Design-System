@@ -1,6 +1,7 @@
 import { createContext, useContext, type RefObject } from "react";
 
 export type SearchFieldVariant = "primary";
+export type SearchFieldSize = "sm" | "md" | "lg";
 
 export interface SearchFieldContextValue {
   inputId: string;
@@ -8,6 +9,7 @@ export interface SearchFieldContextValue {
   name?: string;
   value: string;
   variant: SearchFieldVariant;
+  size: SearchFieldSize;
   fullWidth: boolean;
   isDisabled: boolean;
   isReadOnly: boolean;

@@ -3,7 +3,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xs);
-  width: 260px;
+  width: 240px;
   max-width: 100%;
   font-family: var(--font-family-sans);
   box-sizing: border-box;
@@ -19,7 +19,7 @@
   gap: var(--spacing-xs);
   width: 100%;
   padding: 0 12px;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   border: 1px solid var(--color-border-default);
   background-color: var(--color-background-container);
   color: var(--color-text-primary);
@@ -38,19 +38,23 @@
 .nd-autocomplete__trigger--sm {
   height: var(--control-height-sm);
   font-size: var(--font-size-body-s);
+  line-height: var(--line-height-body-s);
 }
 
 .nd-autocomplete__trigger--md {
   height: var(--control-height-md);
+  font-size: var(--font-size-body-m);
+  line-height: var(--line-height-body-m);
 }
 
 .nd-autocomplete__trigger--lg {
   height: var(--control-height-lg);
+  font-size: var(--font-size-body-l);
+  line-height: var(--line-height-body-l);
 }
 
 .nd-autocomplete__trigger--primary {
   background-color: var(--color-background-container);
-  box-shadow: var(--shadow-sm);
 }
 
 .nd-autocomplete__trigger--secondary {

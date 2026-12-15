@@ -66,6 +66,7 @@
 
 .nd-tabs__tab {
   position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -138,7 +139,7 @@
 
 .nd-tabs--primary .nd-tabs__indicator {
   inset: 0;
-  z-index: 0;
+  z-index: -1;
   border-radius: var(--radius-full);
   background-color: var(--color-background-container);
   box-shadow: var(--shadow-xs);

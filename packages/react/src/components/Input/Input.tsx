@@ -13,10 +13,15 @@ import { TextFieldContext, useTextFieldContext } from "./TextFieldContext";
 import "./Input.css";
 
 export type InputVariant = "primary";
+export type InputSize = "sm" | "md" | "lg";
 
-export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "size"> {
   /** Visual variant of the input. */
   variant?: InputVariant;
+  /** Control height & font scale: `"sm"`, `"md"` (default), or `"lg"`. */
+  size?: InputSize;
+  /** Native HTML `size` attribute if needed. */
+  htmlSize?: number;
   /** Whether the input fills the full width of its container. */
   fullWidth?: boolean;
   ref?: Ref<HTMLInputElement>;
@@ -54,6 +59,8 @@ export interface TextFieldProps
  */
 export function Input({
   variant = "primary",
+  size = "md",
+  htmlSize,
   fullWidth,
   id,
   name,
@@ -111,9 +118,11 @@ export function Input({
       data-invalid={resolvedInvalid ? "true" : undefined}
       data-disabled={resolvedDisabled ? "true" : undefined}
       data-readonly={resolvedReadOnly ? "true" : undefined}
+      size={htmlSize}
       className={cn(
         "nd-input",
         `nd-input--${variant}`,
+        `nd-input--${size}`,
         resolvedFullWidth && "nd-input--full-width",
         resolvedInvalid && "nd-input--invalid",
         className,

@@ -40,6 +40,24 @@
   color: var(--color-text-tertiary);
 }
 
+.nd-input--sm {
+  height: var(--control-height-sm);
+  font-size: var(--font-size-body-s);
+  line-height: var(--line-height-body-s);
+}
+
+.nd-input--md {
+  height: var(--control-height-md);
+  font-size: var(--font-size-body-m);
+  line-height: var(--line-height-body-m);
+}
+
+.nd-input--lg {
+  height: var(--control-height-lg);
+  font-size: var(--font-size-body-l);
+  line-height: var(--line-height-body-l);
+}
+
 .nd-input--full-width {
   width: 100%;
 }

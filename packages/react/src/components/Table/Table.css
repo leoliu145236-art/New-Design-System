@@ -13,7 +13,83 @@
 
 .nd-table--secondary {
   background-color: var(--color-background-canvas);
+  border-color: var(--color-border-secondary);
   box-shadow: none;
+  padding: 0 6px 6px;
+}
+
+.nd-table--secondary .nd-table__content {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.nd-table--secondary .nd-table__header {
+  background-color: transparent;
+  border-bottom: none;
+}
+
+.nd-table--secondary .nd-table__column {
+  position: relative;
+  padding: 12px var(--spacing-md);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-tertiary);
+}
+
+.nd-table--secondary .nd-table__column:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 14px;
+  background-color: var(--color-border-secondary);
+}
+
+.nd-table--secondary .nd-table__body .nd-table__cell {
+  background-color: var(--color-background-container);
+  border-bottom: 1px solid var(--color-border-split);
+}
+
+.nd-table--secondary .nd-table__body .nd-table__row:first-child .nd-table__cell {
+  border-top: 1px solid var(--color-border-secondary);
+}
+
+.nd-table--secondary .nd-table__body .nd-table__row:first-child .nd-table__cell:first-child {
+  border-top-left-radius: var(--radius-lg);
+}
+
+.nd-table--secondary .nd-table__body .nd-table__row:first-child .nd-table__cell:last-child {
+  border-top-right-radius: var(--radius-lg);
+}
+
+.nd-table--secondary .nd-table__body .nd-table__row:last-child .nd-table__cell {
+  border-bottom: 1px solid var(--color-border-secondary);
+}
+
+.nd-table--secondary .nd-table__body .nd-table__row:last-child .nd-table__cell:first-child {
+  border-bottom-left-radius: var(--radius-lg);
+}
+
+.nd-table--secondary .nd-table__body .nd-table__row:last-child .nd-table__cell:last-child {
+  border-bottom-right-radius: var(--radius-lg);
+}
+
+.nd-table--secondary .nd-table__body .nd-table__cell:first-child {
+  border-left: 1px solid var(--color-border-secondary);
+}
+
+.nd-table--secondary .nd-table__body .nd-table__cell:last-child {
+  border-right: 1px solid var(--color-border-secondary);
+}
+
+.nd-table--secondary .nd-table__body .nd-table__row:hover .nd-table__cell {
+  background-color: var(--color-background-canvas);
+}
+
+.nd-table--secondary .nd-table__body .nd-table__row--selected .nd-table__cell,
+.nd-table--secondary .nd-table__body .nd-table__row--selected:hover .nd-table__cell {
+  background-color: var(--color-primary-bg-default);
 }
 
 .nd-table--plain {

@@ -3,7 +3,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xs);
-  width: 260px;
+  width: 240px;
   max-width: 100%;
   font-family: var(--font-family-sans);
   box-sizing: border-box;
@@ -19,7 +19,7 @@
   gap: var(--spacing-2xs);
   width: 100%;
   padding: 0 8px 0 12px;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   border: 1px solid var(--color-border-default);
   background-color: var(--color-background-container);
   box-sizing: border-box;
@@ -42,7 +42,6 @@
 
 .nd-combobox__input-group--primary {
   background-color: var(--color-background-container);
-  box-shadow: var(--shadow-sm);
 }
 
 .nd-combobox__input-group--secondary {
@@ -90,6 +89,12 @@
 
 .nd-combobox__input-group--sm .nd-combobox__input {
   font-size: var(--font-size-body-s);
+  line-height: var(--line-height-body-s);
+}
+
+.nd-combobox__input-group--lg .nd-combobox__input {
+  font-size: var(--font-size-body-l);
+  line-height: var(--line-height-body-l);
 }
 
 .nd-combobox__input::placeholder {

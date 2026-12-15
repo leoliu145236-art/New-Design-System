@@ -15,11 +15,12 @@ import { cn } from "../../utils/cn";
 import {
   SearchFieldContext,
   useSearchFieldContext,
+  type SearchFieldSize,
   type SearchFieldVariant,
 } from "./SearchFieldContext";
 import "./SearchField.css";
 
-export type { SearchFieldVariant } from "./SearchFieldContext";
+export type { SearchFieldSize, SearchFieldVariant } from "./SearchFieldContext";
 
 export interface SearchFieldProps
   extends Omit<HTMLAttributes<HTMLDivElement>, "onChange" | "onSubmit"> {
@@ -35,6 +36,8 @@ export interface SearchFieldProps
   onClear?: () => void;
   /** Visual variant of the search field. */
   variant?: SearchFieldVariant;
+  /** Control height & font scale: `"sm"`, `"md"` (default), or `"lg"`. */
+  size?: SearchFieldSize;
   /** Whether the search field fills the full width of its container. */
   fullWidth?: boolean;
   /** Whether the search field is disabled. */
@@ -113,6 +116,7 @@ function SearchFieldGroup({
       className={cn(
         "nd-search-field__group",
         ctx && `nd-search-field__group--${ctx.variant}`,
+        ctx && `nd-search-field__group--${ctx.size}`,
         ctx?.fullWidth && "nd-search-field__group--full-width",
         ctx?.isInvalid && "nd-search-field__group--invalid",
         ctx?.isDisabled && "nd-search-field__group--disabled",
@@ -247,6 +251,7 @@ function SearchFieldRoot({
   onSubmit,
   onClear,
   variant = "primary",
+  size = "md",
   fullWidth = false,
   isDisabled = false,
   isReadOnly = false,
@@ -298,6 +303,7 @@ function SearchFieldRoot({
       name,
       value: currentValue,
       variant,
+      size,
       fullWidth,
       isDisabled,
       isReadOnly,
@@ -312,6 +318,7 @@ function SearchFieldRoot({
       name,
       currentValue,
       variant,
+      size,
       fullWidth,
       isDisabled,
       isReadOnly,

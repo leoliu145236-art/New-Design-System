@@ -1,7 +1,7 @@
 .nd-card {
   background-color: var(--color-background-container);
   border: 1px solid var(--color-border-secondary);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
   padding: var(--spacing-lg);
   color: var(--color-text-primary);

@@ -1,5 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { PageHeader } from "@next-design/patterns";
+import {
+  PatternFullPageView,
+  PatternsShowcase,
+  type PatternTemplateId,
+} from "./showcases/PatternsShowcases";
 import {
   Accordion,
   type AccordionKey,
@@ -73,6 +77,7 @@ import {
   REGEXP_ONLY_DIGITS,
   REGEXP_ONLY_DIGITS_AND_CHARS,
   SearchField,
+  Select,
   Sheet,
   type SheetBackdropVariant,
   type SheetPlacement,
@@ -195,6 +200,45 @@ import {
 import { ScrollShadowShowcase } from "./showcases/UtilityShowcases";
 
 type TopSection = "foundation" | "components";
+
+function PlaygroundSelect<T extends string>({
+  value,
+  onChange,
+  options,
+  ariaLabel,
+}: {
+  value: T;
+  onChange: (next: T) => void;
+  options: ReadonlyArray<{ value: T; label: string }>;
+  ariaLabel?: string;
+}) {
+  return (
+    <Select
+      size="sm"
+      fullWidth
+      selectedKey={value}
+      onChange={(key) => {
+        if (key !== null) {
+          onChange(String(key) as T);
+        }
+      }}
+    >
+      <Select.Trigger aria-label={ariaLabel}>
+        <Select.Value />
+        <Select.Indicator />
+      </Select.Trigger>
+      <Select.Popover>
+        <ListBox>
+          {options.map((opt) => (
+            <ListBox.Item key={opt.value} id={opt.value} textValue={opt.label}>
+              {opt.label}
+            </ListBox.Item>
+          ))}
+        </ListBox>
+      </Select.Popover>
+    </Select>
+  );
+}
 type FoundationItem = "colors" | "typography" | "dimensions" | "motion" | "icons" | "patterns";
 type ComponentItem =
   | "button"
@@ -560,20 +604,12 @@ function ButtonShowcase() {
               <div className="docs-playground__controls">
                 <div className="docs-playground__control-row">
                   <span className="docs-playground__prop-label">variant</span>
-                  <select
-                    aria-label="选择按钮变体"
-                    className="docs-playground__select"
+                  <PlaygroundSelect<ButtonVariant>
+                    ariaLabel="选择按钮变体"
                     value={pgVariant}
-                    onChange={(e) => setPgVariant(e.target.value as ButtonVariant)}
-                  >
-                    <option value="primary">primary</option>
-                    <option value="secondary">secondary</option>
-                    <option value="tertiary">tertiary</option>
-                    <option value="outline">outline</option>
-                    <option value="ghost">ghost</option>
-                    <option value="danger">danger</option>
-                    <option value="danger-light">danger-light</option>
-                  </select>
+                    onChange={setPgVariant}
+                    options={[{ value: "primary", label: "primary" }, { value: "secondary", label: "secondary" }, { value: "tertiary", label: "tertiary" }, { value: "outline", label: "outline" }, { value: "ghost", label: "ghost" }, { value: "danger", label: "danger" }, { value: "danger-light", label: "danger-light" }]}
+                  />
                 </div>
 
                 <div className="docs-playground__control-col">
@@ -991,20 +1027,12 @@ function ButtonGroupShowcase() {
               <div className="docs-playground__controls">
                 <div className="docs-playground__control-row">
                   <span className="docs-playground__prop-label">variant</span>
-                  <select
-                    aria-label="选择按钮组变体"
-                    className="docs-playground__select"
+                  <PlaygroundSelect<ButtonVariant>
+                    ariaLabel="选择按钮组变体"
                     value={pgVariant}
-                    onChange={(e) => setPgVariant(e.target.value as ButtonVariant)}
-                  >
-                    <option value="primary">primary</option>
-                    <option value="secondary">secondary</option>
-                    <option value="tertiary">tertiary</option>
-                    <option value="outline">outline</option>
-                    <option value="ghost">ghost</option>
-                    <option value="danger">danger</option>
-                    <option value="danger-light">danger-light</option>
-                  </select>
+                    onChange={setPgVariant}
+                    options={[{ value: "primary", label: "primary" }, { value: "secondary", label: "secondary" }, { value: "tertiary", label: "tertiary" }, { value: "outline", label: "outline" }, { value: "ghost", label: "ghost" }, { value: "danger", label: "danger" }, { value: "danger-light", label: "danger-light" }]}
+                  />
                 </div>
 
                 <div className="docs-playground__control-col">
@@ -11317,9 +11345,11 @@ function TimeFieldShowcase() {
 function FoundationView({
   activeItem,
   query,
+  onOpenTemplate,
 }: {
   activeItem: FoundationItem;
   query: string;
+  onOpenTemplate: (id: PatternTemplateId) => void;
 }) {
   const normalizedQuery = query.trim().toLowerCase();
 
@@ -11740,38 +11770,7 @@ function FoundationView({
     );
   }
 
-  return (
-    <div className="docs-stack">
-      <div className="docs-section-header">
-        <div>
-          <h2 className="docs-section-header__title">页面工程标准</h2>
-          <p className="docs-section-header__desc">
-            通过 PageShell 与 PageHeader 等页面级模板固化企业后台页面的信息层级、间距节奏与动作区规范。
-          </p>
-        </div>
-        <Badge tone="primary">Patterns</Badge>
-      </div>
-
-      <section className="docs-group">
-        <div className="docs-group__header">
-          <h3 className="docs-group__title">PageHeader 示例</h3>
-        </div>
-        <div className="docs-surface">
-          <PageHeader
-            title="New Design System"
-            subtitle="面向企业级的 Web 产品设计、组件与页面工程标准"
-            status={<Badge tone="success">Active</Badge>}
-            actions={
-              <>
-                <Button variant="default">次要操作</Button>
-                <Button variant="primary">主要操作</Button>
-              </>
-            }
-          />
-        </div>
-      </section>
-    </div>
-  );
+  return <PatternsShowcase onOpenTemplate={onOpenTemplate} />;
 }
 
 function TimePickerShowcase() {
@@ -14049,19 +14048,12 @@ function LinkShowcase() {
               <div className="docs-playground__controls">
                 <div className="docs-playground__control-row">
                   <span className="docs-playground__prop-label">color</span>
-                  <select
-                    aria-label="选择链接颜色"
-                    className="docs-playground__select"
+                  <PlaygroundSelect<LinkColor>
+                    ariaLabel="选择链接颜色"
                     value={pgColor}
-                    onChange={(e) => setPgColor(e.target.value as LinkColor)}
-                  >
-                    <option value="primary">primary</option>
-                    <option value="foreground">foreground</option>
-                    <option value="secondary">secondary</option>
-                    <option value="success">success</option>
-                    <option value="warning">warning</option>
-                    <option value="danger">danger</option>
-                  </select>
+                    onChange={setPgColor}
+                    options={[{ value: "primary", label: "primary" }, { value: "foreground", label: "foreground" }, { value: "secondary", label: "secondary" }, { value: "success", label: "success" }, { value: "warning", label: "warning" }, { value: "danger", label: "danger" }]}
+                  />
                 </div>
 
                 <div className="docs-playground__control-col">
@@ -15334,18 +15326,12 @@ function AlertDialogShowcase() {
               <div className="docs-playground__controls">
                 <div className="docs-playground__control-row">
                   <span className="docs-playground__prop-label">status</span>
-                  <select
-                    aria-label="选择语义状态"
-                    className="docs-playground__select"
+                  <PlaygroundSelect<AlertDialogStatus>
+                    ariaLabel="选择语义状态"
                     value={pgStatus}
-                    onChange={(e) => setPgStatus(e.target.value as AlertDialogStatus)}
-                  >
-                    <option value="default">default</option>
-                    <option value="accent">accent</option>
-                    <option value="success">success</option>
-                    <option value="warning">warning</option>
-                    <option value="danger">danger</option>
-                  </select>
+                    onChange={setPgStatus}
+                    options={[{ value: "default", label: "default" }, { value: "accent", label: "accent" }, { value: "success", label: "success" }, { value: "warning", label: "warning" }, { value: "danger", label: "danger" }]}
+                  />
                 </div>
 
                 <div className="docs-playground__control-col">
@@ -15398,17 +15384,12 @@ function AlertDialogShowcase() {
 
                 <div className="docs-playground__control-row">
                   <span className="docs-playground__prop-label">size</span>
-                  <select
-                    aria-label="选择尺寸"
-                    className="docs-playground__select"
+                  <PlaygroundSelect<AlertDialogSize>
+                    ariaLabel="选择尺寸"
                     value={pgSize}
-                    onChange={(e) => setPgSize(e.target.value as AlertDialogSize)}
-                  >
-                    <option value="xs">xs (360px)</option>
-                    <option value="sm">sm (420px)</option>
-                    <option value="md">md (500px)</option>
-                    <option value="lg">lg (580px)</option>
-                  </select>
+                    onChange={setPgSize}
+                    options={[{ value: "xs", label: "xs (360px)" }, { value: "sm", label: "sm (420px)" }, { value: "md", label: "md (500px)" }, { value: "lg", label: "lg (580px)" }]}
+                  />
                 </div>
 
                 <div className="docs-playground__control-row">
@@ -15849,19 +15830,12 @@ function ModalShowcase() {
               <div className="docs-playground__controls">
                 <div className="docs-playground__control-row">
                   <span className="docs-playground__prop-label">size</span>
-                  <select
-                    aria-label="选择尺寸"
-                    className="docs-playground__select"
+                  <PlaygroundSelect<ModalSize>
+                    ariaLabel="选择尺寸"
                     value={pgSize}
-                    onChange={(e) => setPgSize(e.target.value as ModalSize)}
-                  >
-                    <option value="xs">xs (360px)</option>
-                    <option value="sm">sm (440px)</option>
-                    <option value="md">md (520px)</option>
-                    <option value="lg">lg (680px)</option>
-                    <option value="cover">cover</option>
-                    <option value="full">full</option>
-                  </select>
+                    onChange={setPgSize}
+                    options={[{ value: "xs", label: "xs (360px)" }, { value: "sm", label: "sm (440px)" }, { value: "md", label: "md (520px)" }, { value: "lg", label: "lg (680px)" }, { value: "cover", label: "cover" }, { value: "full", label: "full" }]}
+                  />
                 </div>
 
                 <div className="docs-playground__control-col">
@@ -16365,32 +16339,22 @@ function DrawerShowcase() {
               <div className="docs-playground__controls">
                 <div className="docs-playground__control-row">
                   <span className="docs-playground__prop-label">placement</span>
-                  <select
-                    aria-label="选择弹出方向"
-                    className="docs-playground__select"
+                  <PlaygroundSelect<DrawerPlacement>
+                    ariaLabel="选择弹出方向"
                     value={pgPlacement}
-                    onChange={(e) => setPgPlacement(e.target.value as DrawerPlacement)}
-                  >
-                    <option value="right">right (右侧)</option>
-                    <option value="left">left (左侧)</option>
-                    <option value="top">top (顶部)</option>
-                    <option value="bottom">bottom (底部)</option>
-                  </select>
+                    onChange={setPgPlacement}
+                    options={[{ value: "right", label: "right (右侧)" }, { value: "left", label: "left (左侧)" }, { value: "top", label: "top (顶部)" }, { value: "bottom", label: "bottom (底部)" }]}
+                  />
                 </div>
 
                 <div className="docs-playground__control-row">
                   <span className="docs-playground__prop-label">size</span>
-                  <select
-                    aria-label="选择抽屉尺寸"
-                    className="docs-playground__select"
+                  <PlaygroundSelect<DrawerSize>
+                    ariaLabel="选择抽屉尺寸"
                     value={pgSize}
-                    onChange={(e) => setPgSize(e.target.value as DrawerSize)}
-                  >
-                    <option value="sm">sm</option>
-                    <option value="md">md</option>
-                    <option value="lg">lg</option>
-                    <option value="full">full</option>
-                  </select>
+                    onChange={setPgSize}
+                    options={[{ value: "sm", label: "sm" }, { value: "md", label: "md" }, { value: "lg", label: "lg" }, { value: "full", label: "full" }]}
+                  />
                 </div>
 
                 <div className="docs-playground__control-col">
@@ -16841,25 +16805,12 @@ function PopoverShowcase() {
               <div className="docs-playground__controls">
                 <div className="docs-playground__control-row">
                   <span className="docs-playground__prop-label">placement</span>
-                  <select
-                    aria-label="选择弹出方位"
-                    className="docs-playground__select"
+                  <PlaygroundSelect<PopoverPlacement>
+                    ariaLabel="选择弹出方位"
                     value={pgPlacement}
-                    onChange={(e) => setPgPlacement(e.target.value as PopoverPlacement)}
-                  >
-                    <option value="top">top</option>
-                    <option value="top-start">top-start</option>
-                    <option value="top-end">top-end</option>
-                    <option value="bottom">bottom</option>
-                    <option value="bottom-start">bottom-start</option>
-                    <option value="bottom-end">bottom-end</option>
-                    <option value="left">left</option>
-                    <option value="left-start">left-start</option>
-                    <option value="left-end">left-end</option>
-                    <option value="right">right</option>
-                    <option value="right-start">right-start</option>
-                    <option value="right-end">right-end</option>
-                  </select>
+                    onChange={setPgPlacement}
+                    options={[{ value: "top", label: "top" }, { value: "top-start", label: "top-start" }, { value: "top-end", label: "top-end" }, { value: "bottom", label: "bottom" }, { value: "bottom-start", label: "bottom-start" }, { value: "bottom-end", label: "bottom-end" }, { value: "left", label: "left" }, { value: "left-start", label: "left-start" }, { value: "left-end", label: "left-end" }, { value: "right", label: "right" }, { value: "right-start", label: "right-start" }, { value: "right-end", label: "right-end" }]}
+                  />
                 </div>
 
                 <div className="docs-playground__control-col">
@@ -17184,17 +17135,12 @@ function SheetShowcase() {
               <div className="docs-playground__controls">
                 <div className="docs-playground__control-row">
                   <span className="docs-playground__prop-label">placement</span>
-                  <select
-                    aria-label="选择弹出方向"
-                    className="docs-playground__select"
+                  <PlaygroundSelect<SheetPlacement>
+                    ariaLabel="选择弹出方向"
                     value={pgPlacement}
-                    onChange={(e) => setPgPlacement(e.target.value as SheetPlacement)}
-                  >
-                    <option value="bottom">bottom (底部)</option>
-                    <option value="top">top (顶部)</option>
-                    <option value="left">left (左侧)</option>
-                    <option value="right">right (右侧)</option>
-                  </select>
+                    onChange={setPgPlacement}
+                    options={[{ value: "bottom", label: "bottom (底部)" }, { value: "top", label: "top (顶部)" }, { value: "left", label: "left (左侧)" }, { value: "right", label: "right (右侧)" }]}
+                  />
                 </div>
 
                 <div className="docs-playground__control-col">
@@ -17643,35 +17589,22 @@ function ToastShowcase() {
               <div className="docs-playground__controls">
                 <div className="docs-playground__control-row">
                   <span className="docs-playground__prop-label">variant</span>
-                  <select
-                    aria-label="选择语义变体"
-                    className="docs-playground__select"
+                  <PlaygroundSelect<ToastVariant>
+                    ariaLabel="选择语义变体"
                     value={pgVariant}
-                    onChange={(e) => setPgVariant(e.target.value as ToastVariant)}
-                  >
-                    <option value="default">default</option>
-                    <option value="accent">accent</option>
-                    <option value="success">success</option>
-                    <option value="warning">warning</option>
-                    <option value="danger">danger</option>
-                  </select>
+                    onChange={setPgVariant}
+                    options={[{ value: "default", label: "default" }, { value: "accent", label: "accent" }, { value: "success", label: "success" }, { value: "warning", label: "warning" }, { value: "danger", label: "danger" }]}
+                  />
                 </div>
 
                 <div className="docs-playground__control-row">
                   <span className="docs-playground__prop-label">placement</span>
-                  <select
-                    aria-label="选择展示位置"
-                    className="docs-playground__select"
+                  <PlaygroundSelect<ToastPlacement>
+                    ariaLabel="选择展示位置"
                     value={pgPlacement}
-                    onChange={(e) => setPgPlacement(e.target.value as ToastPlacement)}
-                  >
-                    <option value="top-start">top-start (左上)</option>
-                    <option value="top">top (顶部居中)</option>
-                    <option value="top-end">top-end (右上)</option>
-                    <option value="bottom-start">bottom-start (左下)</option>
-                    <option value="bottom">bottom (底部居中)</option>
-                    <option value="bottom-end">bottom-end (右下)</option>
-                  </select>
+                    onChange={setPgPlacement}
+                    options={[{ value: "top-start", label: "top-start (左上)" }, { value: "top", label: "top (顶部居中)" }, { value: "top-end", label: "top-end (右上)" }, { value: "bottom-start", label: "bottom-start (左下)" }, { value: "bottom", label: "bottom (底部居中)" }, { value: "bottom-end", label: "bottom-end (右下)" }]}
+                  />
                 </div>
 
                 <div className="docs-playground__control-row">
@@ -17985,25 +17918,12 @@ function TooltipShowcase() {
               <div className="docs-playground__controls">
                 <div className="docs-playground__control-row">
                   <span className="docs-playground__prop-label">placement</span>
-                  <select
-                    aria-label="选择弹出方位"
-                    className="docs-playground__select"
+                  <PlaygroundSelect<TooltipPlacement>
+                    ariaLabel="选择弹出方位"
                     value={pgPlacement}
-                    onChange={(e) => setPgPlacement(e.target.value as TooltipPlacement)}
-                  >
-                    <option value="top">top</option>
-                    <option value="top-start">top-start</option>
-                    <option value="top-end">top-end</option>
-                    <option value="bottom">bottom</option>
-                    <option value="bottom-start">bottom-start</option>
-                    <option value="bottom-end">bottom-end</option>
-                    <option value="left">left</option>
-                    <option value="left-start">left-start</option>
-                    <option value="left-end">left-end</option>
-                    <option value="right">right</option>
-                    <option value="right-start">right-start</option>
-                    <option value="right-end">right-end</option>
-                  </select>
+                    onChange={setPgPlacement}
+                    options={[{ value: "top", label: "top" }, { value: "top-start", label: "top-start" }, { value: "top-end", label: "top-end" }, { value: "bottom", label: "bottom" }, { value: "bottom-start", label: "bottom-start" }, { value: "bottom-end", label: "bottom-end" }, { value: "left", label: "left" }, { value: "left-start", label: "left-start" }, { value: "left-end", label: "left-end" }, { value: "right", label: "right" }, { value: "right-start", label: "right-start" }, { value: "right-end", label: "right-end" }]}
+                  />
                 </div>
 
                 <div className="docs-playground__control-col">
@@ -18383,19 +18303,12 @@ function DropdownShowcase() {
               <div className="docs-playground__controls">
                 <div className="docs-playground__control-row">
                   <span className="docs-playground__prop-label">placement</span>
-                  <select
-                    aria-label="选择弹出方位"
-                    className="docs-playground__select"
+                  <PlaygroundSelect<DropdownPlacement>
+                    ariaLabel="选择弹出方位"
                     value={pgPlacement}
-                    onChange={(e) => setPgPlacement(e.target.value as DropdownPlacement)}
-                  >
-                    <option value="bottom-start">bottom-start</option>
-                    <option value="bottom">bottom</option>
-                    <option value="bottom-end">bottom-end</option>
-                    <option value="top-start">top-start</option>
-                    <option value="top">top</option>
-                    <option value="top-end">top-end</option>
-                  </select>
+                    onChange={setPgPlacement}
+                    options={[{ value: "bottom-start", label: "bottom-start" }, { value: "bottom", label: "bottom" }, { value: "bottom-end", label: "bottom-end" }, { value: "top-start", label: "top-start" }, { value: "top", label: "top" }, { value: "top-end", label: "top-end" }]}
+                  />
                 </div>
 
                 <div className="docs-playground__control-row">
@@ -20006,11 +19919,64 @@ function ComponentsView({ activeItem }: { activeItem: ComponentItem }) {
   );
 }
 
+const VALID_PATTERN_IDS: ReadonlyArray<PatternTemplateId> = [
+  "dashboard",
+  "list",
+  "form",
+  "detail",
+  "settings",
+];
+
+function readTemplateFromHash(): PatternTemplateId | null {
+  if (typeof window === "undefined") return null;
+  const match = window.location.hash.match(/^#preview\/([a-z-]+)$/);
+  if (!match) return null;
+  const candidate = match[1] as PatternTemplateId;
+  return VALID_PATTERN_IDS.includes(candidate) ? candidate : null;
+}
+
 export function App() {
   const [topSection, setTopSection] = useState<TopSection>("foundation");
   const [foundationItem, setFoundationItem] = useState<FoundationItem>("colors");
   const [componentItem, setComponentItem] = useState<ComponentItem>("button");
   const [searchQuery, setSearchQuery] = useState("");
+  const [previewTemplate, setPreviewTemplate] = useState<PatternTemplateId | null>(
+    () => readTemplateFromHash(),
+  );
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      setPreviewTemplate(readTemplateFromHash());
+    };
+    window.addEventListener("hashchange", handleHashChange);
+    return () => window.removeEventListener("hashchange", handleHashChange);
+  }, []);
+
+  const openTemplatePreview = (id: PatternTemplateId) => {
+    setPreviewTemplate(id);
+    if (typeof window !== "undefined") {
+      window.location.hash = `preview/${id}`;
+    }
+  };
+
+  const closeTemplatePreview = () => {
+    setPreviewTemplate(null);
+    setTopSection("foundation");
+    setFoundationItem("patterns");
+    if (typeof window !== "undefined" && window.location.hash.startsWith("#preview/")) {
+      window.history.pushState(null, "", window.location.pathname + window.location.search);
+    }
+  };
+
+  if (previewTemplate) {
+    return (
+      <PatternFullPageView
+        templateId={previewTemplate}
+        onSelectTemplate={openTemplatePreview}
+        onBack={closeTemplatePreview}
+      />
+    );
+  }
 
   const sidebarTitle = topSection === "foundation" ? "设计基础" : "组件列表";
   const activeSidebarId = topSection === "foundation" ? foundationItem : componentItem;
@@ -20142,7 +20108,11 @@ export function App() {
 
         <main className="docs-main">
           {topSection === "foundation" ? (
-            <FoundationView activeItem={foundationItem} query={searchQuery} />
+            <FoundationView
+              activeItem={foundationItem}
+              query={searchQuery}
+              onOpenTemplate={openTemplatePreview}
+            />
           ) : (
             <ComponentsView activeItem={componentItem} />
           )}

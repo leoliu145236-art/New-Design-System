@@ -6,7 +6,9 @@
   gap: var(--spacing-md);
   padding: var(--spacing-lg);
   background-color: var(--color-background-container);
-  border-bottom: 1px solid var(--color-border-secondary);
+  border: 1px solid var(--color-border-secondary);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
 }
 
 .nd-page-header__heading {
